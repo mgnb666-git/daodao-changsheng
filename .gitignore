@@ -1,0 +1,38 @@
+# dependencies & build output
+node_modules/
+dist/
+release/
+*.tsbuildinfo
+.vite/
+
+# test output / transient screenshots
+playwright-report/
+test-results/
+coverage/
+/screenshots/
+
+# internal dev/handoff notes (contain local paths / agent session context; not for the public playtest repo)
+PROJECT_STATE.md
+PROJECT_HANDOFF_2026-12-24.md
+NEW_CONVERSATION_PROMPT.md
+
+# local-only files, saves and secrets — never commit player data or credentials
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+*.log
+saves/
+exports/
+*.save.json
+daodao-save-*.json
+.chrome-test*
+
+# editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

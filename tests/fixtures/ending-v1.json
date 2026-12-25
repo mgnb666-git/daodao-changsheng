@@ -1,0 +1,213 @@
+{
+  "formatVersion": 1,
+  "schemaVersion": 1,
+  "contentVersion": "p1-1.0.0",
+  "appVersion": "0.1.0",
+  "saveId": "sv_fixture_ending",
+  "slotId": "manual_1",
+  "slotKind": "manual",
+  "meta": {
+    "characterName": "顾长生",
+    "originLabel": "凡人家庭",
+    "realmLabel": "凡人",
+    "stageLabel": "开脉",
+    "age": 79,
+    "worldDateLabel": "太虚历 1086年 二月廿九",
+    "locationName": "栖霞郡 · 青石村",
+    "mode": "normal",
+    "playtimeSeconds": 0,
+    "turnCount": 4,
+    "isAlive": false,
+    "endingLabel": "寿元耗尽",
+    "summary": "寿元耗尽 · 79 岁 · 凡人·开脉"
+  },
+  "createdAt": "2026-12-23T00:00:00.000Z",
+  "updatedAt": "2026-12-23T00:00:00.000Z",
+  "world": {
+    "schemaVersion": 1,
+    "worldId": "world_ending-fixture-s",
+    "seed": "ending-fixture-seed",
+    "createdAtDay": 0,
+    "clock": {
+      "absoluteDay": 22318
+    },
+    "mode": "normal",
+    "playerId": "player",
+    "characters": [
+      {
+        "id": "player",
+        "kind": "player",
+        "name": "顾长生",
+        "gender": "male",
+        "birthDay": -6480,
+        "birthPlaceId": "xiaxia_qingshi",
+        "appearanceId": "zhi_pu",
+        "traitIds": [
+          "ren_hou",
+          "jin_shen"
+        ],
+        "originId": "mortal_family",
+        "originLabel": "凡人家庭",
+        "affiliation": "栖霞郡乡民",
+        "root": {
+          "typeId": "three",
+          "qualityId": "liang",
+          "elements": [
+            "metal",
+            "wood",
+            "water"
+          ]
+        },
+        "physiqueId": "fan_ti",
+        "primary": {
+          "genGu": 10,
+          "wuXing": 10,
+          "shenShi": 10,
+          "qiYun": 9,
+          "meiLi": 8,
+          "tiPo": 11,
+          "xinJing": 10
+        },
+        "creation": {
+          "allocations": {
+            "genGu": 2,
+            "wuXing": 2,
+            "shenShi": 2,
+            "qiYun": 1,
+            "meiLi": 0,
+            "tiPo": 2,
+            "xinJing": 1
+          },
+          "ageAtCreation": 18,
+          "ageBonus": 0
+        },
+        "realm": {
+          "realmId": "mortal",
+          "stageIndex": 2,
+          "cultivation": 0
+        },
+        "hp": 188,
+        "qi": 70,
+        "heartDemon": 0,
+        "heartDemonSources": [],
+        "karma": 0,
+        "pillToxicity": 0,
+        "conditions": [],
+        "lifespanBonusYears": 0,
+        "lifespanLossYears": 0,
+        "method": {
+          "id": "tuna_basic",
+          "name": "吐纳术",
+          "qualityId": "fan",
+          "path": "qi",
+          "multiplier": 1,
+          "majorBreakthroughBonus": 0,
+          "description": "最寻常的引气法门。虽无奇处，胜在平和安稳。"
+        },
+        "bodyTemperDays": 0,
+        "seclusionDays": 0
+      }
+    ],
+    "items": [
+      {
+        "uid": "item_00001",
+        "defId": "healing_pill",
+        "qty": 2,
+        "ownerRef": {
+          "kind": "character",
+          "id": "player"
+        },
+        "slot": "backpack"
+      }
+    ],
+    "accounts": [
+      {
+        "ownerRef": {
+          "kind": "character",
+          "id": "player"
+        },
+        "stones": 200,
+        "special": {}
+      }
+    ],
+    "rngStreams": {
+      "event": [
+        2760889095,
+        128948877,
+        942739699,
+        1576879835
+      ],
+      "breakthrough": [
+        853703998,
+        2417889537,
+        4036398512,
+        2518886659
+      ],
+      "misc": [
+        4212119409,
+        274349552,
+        1274675865,
+        1091436118
+      ]
+    },
+    "currentAction": null,
+    "pendingDecision": null,
+    "pendingQueue": [],
+    "ending": {
+      "causeId": "lifespan",
+      "title": "寿元耗尽",
+      "description": "灯油耗尽，灵台渐暗。你于此世走到寿元尽头，万般执念随最后一息散去。",
+      "day": 22318,
+      "age": 79,
+      "realmLabel": "凡人",
+      "stageLabel": "开脉"
+    },
+    "history": [
+      {
+        "id": "hist_00001",
+        "day": 0,
+        "kind": "creation",
+        "importance": 3,
+        "title": "入世 · 凡人家庭",
+        "body": "顾长生于太虚历一〇二四年三月初一，自栖霞郡 · 青石村启程。凡人·凡胎，寿元 80 年。柴门闻犬吠，风雪夜归人。"
+      },
+      {
+        "id": "hist_00002",
+        "day": 0,
+        "kind": "breakthrough",
+        "importance": 4,
+        "title": "顾长生破境：凡人·开脉",
+        "body": "你依着法门运转周天，最后一缕滞涩被冲开，气机归于圆满。\n\n境界：凡人·淬体 → 凡人·开脉"
+      },
+      {
+        "id": "hist_00003",
+        "day": 0,
+        "kind": "event",
+        "importance": 3,
+        "title": "古碑残文 · 得手",
+        "body": "碑文如水流过心间，你忽觉体内灵气自行运转起来。"
+      },
+      {
+        "id": "hist_00004",
+        "day": 22318,
+        "kind": "death",
+        "importance": 5,
+        "title": "顾长生 · 寿元耗尽",
+        "body": "灯油耗尽，灵台渐暗。你于此世走到寿元尽头，万般执念随最后一息散去。\n享年 79 岁，止于凡人·开脉。"
+      }
+    ],
+    "eventState": {
+      "cooldowns": {},
+      "seen": {}
+    },
+    "counters": {
+      "item": 1,
+      "hist": 4
+    },
+    "flags": {}
+  },
+  "checksum": {
+    "algorithm": "SHA-256",
+    "digest": "668b856887632a116916d3f0aafbf9e4e971bdf9181d5c797d3b332732f76340"
+  }
+}

@@ -1,0 +1,62 @@
+:root {
+  color-scheme: dark;
+
+  /* Ink & night sky */
+  --ink-1000: #07090c;
+  --ink-950: #0a0d11;
+  --ink-900: #0e1217;
+  --ink-850: #12171e;
+  --ink-800: #171e26;
+  --ink-750: #1c242e;
+  --ink-700: #222c38;
+  --ink-600: #2e3a48;
+  --ink-500: #405065;
+
+  /* Paper, stone & light */
+  --paper: #efe5d2;
+  --paper-soft: #e2d5be;
+  --paper-dim: #c8baa0;
+  --paper-muted: #9a8f7d;
+  --text: #eee6d7;
+  --text-soft: #d5cbbc;
+  --text-muted: #a79e8f;
+  --text-faint: #8a8378;
+
+  /* Accent pigments */
+  --gold: #d4b274;
+  --gold-bright: #f1d79c;
+  --gold-pale: #f7e7c4;
+  --gold-dim: #917649;
+  --gold-wash: rgba(212, 178, 116, 0.12);
+  --cinnabar: #b94e3c;
+  --cinnabar-bright: #e37a63;
+  --cinnabar-wash: rgba(185, 78, 60, 0.14);
+  --jade: #72a58f;
+  --jade-bright: #a8d3bf;
+  --jade-wash: rgba(114, 165, 143, 0.13);
+  --danger: #e07a65;
+  --danger-soft: #c56a58;
+  --danger-wash: rgba(224, 122, 101, 0.12);
+  --sky: #8ab3cb;
+
+  /* Type */
+  --font-display: "KaiTi", "STKaiti", "Kaiti SC", "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --font-body: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", "Georgia", serif;
+  --font-ui: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", system-ui, sans-serif;
+
+  /* Shape & motion */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --line: rgba(212, 178, 116, 0.2);
+  --line-soft: rgba(238, 230, 215, 0.1);
+  --line-strong: rgba(212, 178, 116, 0.42);
+  --shadow-card: 0 18px 50px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  --shadow-pop: 0 28px 80px rgba(0, 0, 0, 0.58);
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --topbar-z: 50;
+  --bottom-nav-z: 60;
+  --modal-z: 100;
+  --toast-z: 95;
+}
