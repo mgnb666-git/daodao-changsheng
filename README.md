@@ -2,7 +2,8 @@
 
 > **单机 · 离线 · 移动端优先 · 文字修仙人生模拟器**  
 > **P2A「世界一角」公测预览版 · v0.2.0**（含 P1「核心修炼卷」）  
-> **尚未由本代理创建 GitHub 仓库、推送或部署上线**。仓库已备好 GitHub Pages Actions 工作流与上传/反馈指引，由你自行上传发布；见 [公测上传与反馈指引](./docs/07-P2A-公测上传与反馈指引.md)。
+> **在线试玩：https://mgnb666-git.github.io/daodao-changsheng/** · 源码：https://github.com/mgnb666-git/daodao-changsheng  
+> 已部署到 GitHub Pages；Actions 记录：验证（typecheck/unit/P2A integration/build）→ 真实浏览器 E2E → 部署，2026-12-25 首轮成功。公测边界与反馈见 [docs/07-P2A-公测上传与反馈指引.md](./docs/07-P2A-公测上传与反馈指引.md)。
 
 > 公测说明：[docs/06-P2A-可玩版说明-v1.0.md](./docs/06-P2A-可玩版说明-v1.0.md) · 上传与试玩反馈：[docs/07-P2A-公测上传与反馈指引.md](./docs/07-P2A-公测上传与反馈指引.md)（开发交接/内部状态文件保留在本地，不随公测仓库上传）。
 > **当前进展（2026-12-25）：** P1 已获用户人工试玩验收通过；S0–S7 存档基础设施试验已完成并保留证据。用户随后全权授权并要求直接交付 **P2 可游玩版本**，现进入 **P2A 公测预览版 v0.2.0**：**P2A「世界一角」可玩纵切默认开启**——7 区 / 16 子地点 / 8 路线、24 NPC、探索、关系互动、1v1 回合战斗、四类天下事件、舆图/众生/天下纪事页面与五底导均已可玩。界面版本已更新为 `P2A · v0.2.0`；内容版本 `p2a-1.0.0`；存档结构仍为 **v1 + 附加 `world.p2a` 过渡**（旧 P1 内容版本 `p1-1.0.0` 可读/可导入）。说明与上手路线见 [P2A 可玩版说明](./docs/06-P2A-可玩版说明-v1.0.md)；上传 GitHub 与试玩反馈见 [公测上传与反馈指引](./docs/07-P2A-公测上传与反馈指引.md)；内容契约候选稿见 [P2A-0 内容数据冻结](./docs/05-P2A-0-内容数据冻结-v1.0.md)。完整 P2A v2 schema / 正式迁移 / 全量门禁尚未完成，本版为可玩纵切而非全量验收。
@@ -211,26 +212,23 @@ daodao-changsheng/
 
 ---
 
-## 8. 后续发布（D10：现在不做，步骤留给你）
+## 8. 在线公测与后续发布
 
-1. 在 GitHub 新建空仓库（建议名 `daodao-changsheng`，默认分支 `main`）；本地 `git init`、提交、推送源码（**不要**提交 `node_modules/`、`dist/`、`release/`、存档、密钥）。
-2. 仓库 **Settings → Pages → Build and deployment → Source: GitHub Actions**。
-3. 推送到 `main`（或手动运行 **Verify and deploy to GitHub Pages** workflow）：`.github/workflows/deploy-pages.yml` 会执行 `typecheck → unit → build → Playwright E2E → 上传 Pages artifact → 部署`。
-4. 站点地址形如 `https://<你的用户名>.github.io/daodao-changsheng/`；`base: './'` + hash 路由 + `.nojekyll` 已为项目子路径准备好。
-5. 阶段备份：`git tag v0.1.0 && git push origin v0.1.0` 会触发 `.github/workflows/release.yml`，在 Release 附上 `dist` 的 ZIP 与 `CHANGELOG.md` 副本；也可使用本地 `release/` ZIP。
-6. 逐项核对、回滚、迁移与排错见 [发布与 GitHub Pages 说明](./docs/03-发布与GitHub-Pages说明.md)。
-
-**没有**在对话中索取或写入任何 Token/密码/凭据。**没有**创建远端、推送、Actions 运行记录或线上 URL；README 与截图中不宣称已上线。
-
-本地 `release/` 已备：`daodao-changsheng-v0.1.0-dist.zip`（静态站点全量）、`daodao-changsheng-v0.1.0-source.zip`（源码/测试/文档/工作流备份）与 `release/README.txt`。`release/` 已列入 `.gitignore`，不随 Git 提交。
+- **在线试玩：** https://mgnb666-git.github.io/daodao-changsheng/
+- **源码仓库：** https://github.com/mgnb666-git/daodao-changsheng
+- **部署方式：** GitHub Pages（Source: GitHub Actions）。`.github/workflows/deploy-pages.yml` 在推送到 `main` 时运行：`typecheck → unit → P2A integration → build → Playwright E2E → 上传 Pages artifact → 部署`。
+- **2026-12-25 首轮部署：** `verify`、`e2e`、`deploy` 三个作业全部成功，站点已上线（公测预览版）。
+- **使用指引：** 上传/反馈步骤与给试玩者的话术见 [docs/07-P2A-公测上传与反馈指引.md](./docs/07-P2A-公测上传与反馈指引.md)；发布/回滚/迁移说明见 [docs/03-发布与GitHub-Pages说明.md](./docs/03-发布与GitHub-Pages说明.md)。
+- **注意：** `node_modules/`、`dist/`、`release/`、`test-results/`、`screenshots/`、玩家存档与密钥不随仓库上传；Pages 由 Actions 在云端重新构建。
+- 本次上传与部署由用户授权、在用户 Edge 浏览器会话内完成；未使用/未保存任何 Token 或密码。
 
 ---
 
 ## 9. 已知限制
 
 - P1 验收只覆盖 **凡人 → 炼气 → 筑基**；金丹及以上数据可运算但未调校/未验收（帮助页已注明 P1 范围；界面没有硬性境界上限提示）。不要用高境体验评价 P1 完整度。
-- 8 个事件是 P1 纵切模板，不是完整事件库；无完整战斗/NPC/地图/宗门/任务/道侣/轮回。
-- 存档 `contentVersion` 必须与当前版本完全一致（`p1-1.0.0`）；P1 仅实现 v1 校验框架，没有旧版本迁移器；更高/更低版本会清晰拒绝。
+- P1 的 8 个个人事件保留；P2A 公测版新增 7 区/16 子地点/8 路线、24 NPC、1v1 战斗与 4 类天下事件，但仍是可玩纵切：不含宗门/任务/功法/百艺/装备/道侣/轮回等，也不是 v0.2.5 全量 P2A 验收。
+- 当前为 **P2A 公测预览版**：`CONTENT_VERSION=p2a-1.0.0`、`APP_VERSION=0.2.0`；存档 schema 仍为 **v1 + 附加 `world.p2a`**（正式 v2 迁移/备份尚未实现）。旧 P1 内容版本 `p1-1.0.0` 可读/可导入，读入后补齐 P2 状态，下一次保存写 P2A 内容版本；未知/更高版本会被清晰拒绝。
 - 自动 axe 断言只覆盖标题/洞府/修炼；扩展本地扫描另覆盖创建四步/人物/行囊/更多/存档/帮助（全部 0 违规）；终页、弹窗内部状态与未开启的服务状态仍为人工检查。E2E 使用系统 Chrome 131 本机验证；其它浏览器（Firefox/Safari）未在本次验证范围。
 - 字体只使用系统字体栈（无外链加载）；不同系统字形略有差异。
 - PWA 离线壳、云存档、导入旧版存档、装备/交易/炼丹属于后续阶段。
