@@ -1,0 +1,1328 @@
+/* =====================================================================
+   P2B practice screens — 修炼 / 人物 / 行囊
+   Fixed one-screen decks. Long data is reached through ScreenTabs / Pager /
+   a detail dialog; nothing in these screens scrolls vertically.
+   Scoped to .cultivation-page, .character-page, .inventory-page and the
+   breakthrough / action-detail modals.
+   ===================================================================== */
+
+.cultivation-page,
+.character-page,
+.inventory-page {
+  gap: 6px;
+}
+.cultivation-tabs,
+.character-tabs,
+.inventory-tabs {
+  gap: 5px;
+}
+
+/* ---------- shared deck + pager ---------- */
+.screen-tab-panel > .practice-deck {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow: hidden;
+}
+.practice-deck-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow: hidden;
+}
+.practice-deck-body > * {
+  flex-shrink: 0;
+}
+/* The final card of a deck fills the leftover height (same full-height card
+   rhythm as Help / WorldLog) so taller phones do not end in bare emptiness. */
+.practice-deck-body > .card:last-child,
+.practice-deck-body > .action-deck:last-child {
+  flex-grow: 1;
+}
+.practice-deck > .screen-pager {
+  flex: 0 0 auto;
+}
+.cultivation-page .screen-pager-btn,
+.character-page .screen-pager-btn,
+.inventory-page .screen-pager-btn {
+  min-height: 44px;
+  padding: 0 9px;
+  font-size: 11.5px;
+}
+.cultivation-page .screen-pager-label,
+.character-page .screen-pager-label,
+.inventory-page .screen-pager-label {
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+}
+.cultivation-page .field-hint,
+.character-page .field-hint,
+.inventory-page .field-hint {
+  font-size: 10px;
+  line-height: 1.45;
+  margin-top: 3px;
+}
+.cultivation-page .empty-note,
+.character-page .empty-note,
+.inventory-page .empty-note {
+  font-size: 11px;
+  line-height: 1.5;
+  padding: 4px 0;
+}
+
+/* =====================================================================
+   Cultivation
+   ===================================================================== */
+.cultivation-page .realm-panel {
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 14px;
+}
+.cultivation-page .realm-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 7px;
+}
+.cultivation-page .realm-hero {
+  min-width: 0;
+}
+.cultivation-page .realm-hero .kicker {
+  font-size: 9px;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+}
+.cultivation-page .realm-title {
+  margin-top: 0;
+  font-size: 24px;
+  line-height: 1.18;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.cultivation-page .realm-title span {
+  margin: 0 3px;
+  font-size: 0.6em;
+}
+.cultivation-page .realm-sub {
+  margin-top: 0;
+  font-size: 10px;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Breakthrough chance doubles as the open-breakthrough button. */
+.cultivation-page .realm-bt-cta {
+  flex: 0 0 auto;
+  min-width: 108px;
+  min-height: 58px;
+  padding: 4px 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: linear-gradient(160deg, rgba(212, 178, 116, 0.13), rgba(212, 178, 116, 0.035));
+  color: var(--text-soft);
+  font-family: var(--font-ui);
+  text-align: right;
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+}
+.cultivation-page .realm-bt-cta:hover:not(:disabled) {
+  border-color: var(--line-strong);
+  background: linear-gradient(160deg, rgba(212, 178, 116, 0.2), rgba(212, 178, 116, 0.06));
+}
+.cultivation-page .realm-bt-cta.is-ready {
+  border-color: var(--line-strong);
+  background: linear-gradient(160deg, rgba(212, 178, 116, 0.22), rgba(212, 178, 116, 0.07));
+  box-shadow: 0 4px 16px rgba(129, 94, 42, 0.18);
+}
+.cultivation-page .realm-bt-cta:disabled {
+  opacity: 0.5;
+}
+.cultivation-page .realm-bt-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  line-height: 1.25;
+}
+.cultivation-page .realm-bt-chance {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.12;
+  color: var(--gold-bright);
+}
+.cultivation-page .realm-bt-sub {
+  font-size: 8.5px;
+  line-height: 1.25;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.cultivation-page .realm-progress {
+  padding-top: 5px;
+  border-top: 1px solid var(--line-soft);
+}
+.cultivation-page .realm-progress-head {
+  margin-bottom: 3px;
+  gap: 2px 8px;
+  font-size: 11px;
+}
+.cultivation-page .realm-progress-head > span:first-child {
+  gap: 5px;
+}
+.cultivation-page .realm-progress-head .chip {
+  padding: 0 5px;
+  font-size: 9px;
+  line-height: 1.45;
+}
+.cultivation-page .realm-progress .progress {
+  height: 6px;
+}
+.cultivation-page .realm-meters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3px 10px;
+  margin-top: 5px;
+}
+.cultivation-page .realm-meter-row {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 4px;
+  font-size: 9.5px;
+}
+.cultivation-page .realm-meter-row small {
+  font-size: 9px;
+}
+.cultivation-page .realm-meter-row .progress {
+  height: 5px;
+}
+.cultivation-page .realm-panel-bottom {
+  padding-top: 4px;
+  border-top: 1px solid var(--line-soft);
+}
+.cultivation-page .realm-chips {
+  gap: 3px 4px;
+}
+.cultivation-page .realm-chips .chip {
+  padding: 0 6px;
+  font-size: 9px;
+  line-height: 1.55;
+}
+
+.cultivation-page .cult-quick-warning {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border: 1px solid rgba(224, 122, 101, 0.28);
+  border-radius: 9px;
+  background: var(--danger-wash);
+  color: #efc1b3;
+  font-family: var(--font-ui);
+  font-size: 10px;
+  line-height: 1.4;
+}
+.cultivation-page .cult-quick-warning > .icon {
+  color: var(--danger);
+  flex-shrink: 0;
+}
+.cultivation-page .cult-quick-warning em {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: 9px;
+  font-style: normal;
+  white-space: nowrap;
+}
+.cultivation-page .cult-warning {
+  padding: 5px 8px;
+  gap: 5px;
+  border-radius: 10px;
+  font-size: 10px;
+  line-height: 1.45;
+}
+.cultivation-page .cult-warning > .icon {
+  margin-top: 1px;
+}
+.cultivation-page .cult-warning p + p {
+  margin-top: 1px;
+}
+.cultivation-page .active-action {
+  padding: 6px 9px;
+  gap: 5px;
+  border-radius: 11px;
+}
+.cultivation-page .active-action .kicker {
+  font-size: 9px;
+  line-height: 1.3;
+}
+.cultivation-page .active-action-text {
+  font-size: 11px;
+  line-height: 1.35;
+}
+.cultivation-page .active-action-buttons {
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+.cultivation-page .active-action-buttons .btn {
+  min-height: 44px;
+  padding: 0 9px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* Action deck: three rows per pager page. */
+.cultivation-page .action-deck {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-height: 0;
+}
+.cultivation-page .action-deck-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 44px;
+}
+.cultivation-page .action-deck-head .section-title {
+  font-size: 15px;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.cultivation-page .action-deck-hint {
+  font-family: var(--font-ui);
+  font-size: 9px;
+  color: var(--text-faint);
+  white-space: nowrap;
+  flex-shrink: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cultivation-page .action-deck-head .screen-pager {
+  flex: 0 1 auto;
+  min-height: 44px;
+  gap: 3px;
+}
+.cultivation-page .action-deck-head .screen-pager-btn {
+  padding: 0 6px;
+  gap: 2px;
+  font-size: 10.5px;
+}
+.cultivation-page .action-deck-head .screen-pager-label {
+  font-size: 10px;
+}
+.cultivation-page .action-deck-card {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  padding: 2px 8px;
+  border-radius: 13px;
+}
+.cultivation-page .action-row {
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 50px;
+  padding: 3px 0;
+}
+.cultivation-page .action-row + .action-row {
+  border-top: 1px solid var(--line-soft);
+}
+.cultivation-page .action-open {
+  flex: 0 0 96px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 8px;
+  text-align: left;
+  color: inherit;
+}
+.cultivation-page .action-icon {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  border-radius: 8px;
+}
+.cultivation-page .action-open-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.cultivation-page .action-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: var(--gold-pale);
+  white-space: nowrap;
+}
+.cultivation-page .action-row.is-disabled .action-title {
+  color: var(--text-muted);
+}
+.cultivation-page .action-open-text small {
+  font-size: 8.5px;
+  line-height: 1.25;
+  color: var(--text-muted);
+}
+.cultivation-page .action-open-text small.action-blocked {
+  color: #e0aa98;
+}
+.cultivation-page .action-buttons {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 0;
+  padding-top: 0;
+}
+.cultivation-page .action-start-btn {
+  flex: 1 1 0;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 3px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* Breakthrough tab */
+.cultivation-page .breakthrough-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 9px 11px;
+}
+.cultivation-page .breakthrough-card .section-heading-row {
+  margin-bottom: 0;
+}
+.cultivation-page .breakthrough-card .section-title {
+  font-size: 16px;
+}
+.cultivation-page .bt-card-text {
+  font-size: 11px;
+  line-height: 1.5;
+}
+.cultivation-page .bt-facts {
+  margin: 2px 0;
+}
+.cultivation-page .bt-facts li {
+  padding: 3px 0;
+  font-size: 10.5px;
+}
+.cultivation-page .breakthrough-card .btn-block {
+  min-height: 44px;
+}
+.cultivation-page .breakthrough-card .field-hint {
+  margin-top: 0;
+}
+
+/* Pills tab */
+.cultivation-page .pills-card {
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cultivation-page .pills-card .section-heading-row {
+  margin-bottom: 0;
+}
+.cultivation-page .pills-card .section-title {
+  font-size: 16px;
+}
+.cultivation-page .pills-card .section-heading-row .btn {
+  min-height: 44px;
+  padding: 0 8px;
+  font-size: 11px;
+}
+.cultivation-page .pill-list {
+  gap: 0;
+}
+.cultivation-page .pill-row {
+  gap: 7px;
+  padding: 5px 0;
+}
+.cultivation-page .pill-name {
+  font-size: 13px;
+  line-height: 1.3;
+}
+.cultivation-page .pill-desc {
+  font-size: 10px;
+  line-height: 1.45;
+}
+.cultivation-page .pill-disabled {
+  font-size: 9.5px;
+  line-height: 1.4;
+}
+.cultivation-page .pill-row .btn {
+  min-height: 44px;
+  padding: 0 10px;
+  font-size: 11.5px;
+}
+
+/* Status tab */
+.cultivation-page .cult-status-card,
+.cultivation-page .conditions-card,
+.cultivation-page .cult-formula-card {
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.cultivation-page .cult-status-card .section-heading-row,
+.cultivation-page .conditions-card .section-heading-row {
+  margin-bottom: 0;
+}
+.cultivation-page .cult-status-card .section-title,
+.cultivation-page .conditions-card .section-title,
+.cultivation-page .cult-formula-card .section-title {
+  font-size: 16px;
+}
+.cultivation-page .cult-status-list {
+  display: flex;
+  flex-direction: column;
+}
+.cultivation-page .cult-status-list li {
+  padding: 4px 0;
+  border-bottom: 1px dotted var(--line-soft);
+}
+.cultivation-page .cult-status-list li:last-child {
+  border-bottom: 0;
+}
+.cultivation-page .cult-status-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.cultivation-page .cult-status-head strong {
+  color: var(--gold-pale);
+  font-size: 12px;
+  font-weight: 600;
+}
+.cultivation-page .cult-status-list p {
+  margin-top: 1px;
+  font-family: var(--font-ui);
+  font-size: 9.5px;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+.cultivation-page .condition-list {
+  gap: 5px;
+}
+.cultivation-page .condition-list li {
+  padding: 6px 8px;
+}
+.cultivation-page .condition-list strong {
+  font-size: 12.5px;
+}
+.cultivation-page .condition-list span {
+  font-size: 9.5px;
+  line-height: 1.4;
+}
+.cultivation-page .cult-formula-card .breakdown-row {
+  padding: 2px 0;
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+.cultivation-page .cult-formula-card .breakdown-row--total {
+  padding-top: 4px;
+}
+.cultivation-page .cult-formula-card .breakdown-row--total strong {
+  font-size: 12px;
+}
+.cultivation-page .action-note {
+  margin-top: 0;
+  font-size: 9.5px;
+  line-height: 1.45;
+  gap: 5px;
+}
+.cultivation-page .action-note .icon {
+  margin-top: 1px;
+}
+
+/* Action detail dialog */
+.action-detail-text {
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--text-soft);
+  margin-bottom: 5px;
+}
+
+/* =====================================================================
+   Character
+   ===================================================================== */
+.character-page .profile-card,
+.character-page .identity-card,
+.character-page .origin-card,
+.character-page .attr-card,
+.character-page .resist-card,
+.character-page .status-overview-card,
+.character-page .conditions-card,
+.character-page .hd-card {
+  padding: 9px 11px;
+}
+.character-page .section-title {
+  font-size: 15px;
+}
+.character-page .section-heading-row {
+  margin-bottom: 3px;
+}
+.character-page .aside-title {
+  margin-top: 0;
+  font-size: 20px;
+  line-height: 1.25;
+}
+.character-page .aside-sub {
+  margin-top: 1px;
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+.character-page .aside-rule {
+  margin: 5px 0;
+}
+
+/* 身份 · 命簿 */
+.character-page .profile-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.character-page .profile-top {
+  gap: 4px 8px;
+  align-items: center;
+}
+.character-page .profile-identity {
+  gap: 9px;
+}
+.character-page .profile-identity .seal {
+  width: 36px;
+  height: 36px;
+  font-size: 20px;
+  border-radius: 9px;
+}
+.character-page .profile-identity .kicker {
+  font-size: 9px;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+}
+.character-page .profile-name {
+  font-size: 23px;
+  line-height: 1.15;
+}
+.character-page .profile-sub {
+  margin-top: 0;
+  font-size: 10px;
+  line-height: 1.4;
+}
+.character-page .profile-chips {
+  gap: 3px;
+}
+.character-page .profile-chips .chip {
+  padding: 0 6px;
+  font-size: 9px;
+  line-height: 1.55;
+}
+.character-page .profile-quote {
+  margin-top: 0;
+  gap: 3px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.character-page .profile-quote > span {
+  font-size: 19px;
+}
+.character-page .profile-facts {
+  margin-top: 1px;
+  padding-top: 5px;
+  gap: 4px 10px;
+}
+.character-page .profile-facts span {
+  font-size: 8.5px;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+}
+.character-page .profile-facts strong {
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.character-page .profile-facts small {
+  font-size: 9px;
+  line-height: 1.35;
+}
+.character-page .profile-card .inline-warning {
+  margin-top: 0;
+  padding: 4px 7px;
+  font-size: 10px;
+  line-height: 1.4;
+  gap: 5px;
+}
+.character-page .profile-more-hint {
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: 9.5px;
+}
+
+/* 身份 · 根基 */
+.character-page .identity-card .kicker {
+  font-size: 9px;
+  line-height: 1.3;
+  letter-spacing: 0.1em;
+}
+.character-page .identity-card .long-text {
+  margin-top: 2px;
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+.character-page .identity-row {
+  margin-top: 4px;
+  font-size: 10.5px;
+}
+.character-page .identity-row strong {
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.character-page .identity-card .field-hint {
+  font-size: 9.5px;
+  line-height: 1.4;
+  margin-top: 1px;
+}
+.character-page .trait-mini-list {
+  gap: 1px;
+  margin-top: 2px;
+}
+.character-page .trait-mini-list li {
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+/* 身份 · 身世 */
+.character-page .origin-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.character-page .origin-card .long-text {
+  font-size: 11px;
+  line-height: 1.6;
+}
+.character-page .origin-card .place-text {
+  margin-top: 0;
+}
+
+/* 属性 */
+.character-page .attr-tiles {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+.character-page .attr-tile {
+  gap: 0;
+  padding: 5px 3px;
+  border-radius: 9px;
+}
+.character-page .attr-tile-name {
+  font-size: 12.5px;
+  line-height: 1.25;
+}
+.character-page .attr-tile-value {
+  font-size: 20px;
+  line-height: 1.2;
+}
+.character-page .attr-tile-note {
+  font-size: 8px;
+  line-height: 1.25;
+}
+.character-page .source-list {
+  gap: 0;
+}
+.character-page .source-row {
+  gap: 1px 6px;
+  padding: 3px 0;
+  font-size: 9.5px;
+  line-height: 1.35;
+}
+.character-page .source-name {
+  min-width: 28px;
+  font-size: 12px;
+}
+.character-page .source-lines {
+  min-width: 0;
+}
+.character-page .source-row strong {
+  font-size: 11.5px;
+}
+.character-page .breakdown-grid {
+  gap: 0;
+}
+.character-page .breakdown-row {
+  padding: 2px 0;
+  font-size: 10px;
+  line-height: 1.40;
+}
+.character-page .breakdown-row--total {
+  padding-top: 4px;
+}
+.character-page .breakdown-row--total strong {
+  font-size: 11.5px;
+}
+.character-page .derived-tiles {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 5px;
+}
+.character-page .derived-tile {
+  gap: 2px;
+  padding: 6px 7px;
+  border-radius: 10px;
+}
+.character-page .derived-label {
+  font-size: 10px;
+}
+.character-page .derived-label .icon {
+  width: 13px;
+  height: 13px;
+}
+.character-page .derived-tile > strong {
+  font-size: 20px;
+  line-height: 1.15;
+}
+.character-page .derived-tile > strong small {
+  font-size: 10px;
+}
+.character-page .derived-tile .progress {
+  height: 5px;
+}
+.character-page .derived-formula {
+  font-size: 8.5px;
+  line-height: 1.35;
+}
+.character-page .attr-card .field-hint {
+  font-size: 9.5px;
+  line-height: 1.45;
+}
+.character-page .attr-card .trait-mini-list {
+  margin-top: 4px;
+  gap: 3px;
+}
+.character-page .attr-card .trait-mini-list li {
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+/* 抗性 */
+.character-page .resist-card .section-lead {
+  margin-top: 3px;
+  font-size: 10.5px;
+  line-height: 1.5;
+}
+.character-page .resist-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 6px;
+}
+.character-page .resist-tile {
+  gap: 0;
+  padding: 4px 2px;
+  border-radius: 8px;
+}
+.character-page .resist-tile span {
+  font-size: 13px;
+  line-height: 1.3;
+}
+.character-page .resist-tile strong {
+  font-size: 10.5px;
+  line-height: 1.35;
+}
+
+/* 状态 */
+.character-page .status-tiles {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 5px;
+  margin-bottom: 0;
+}
+.character-page .status-tile {
+  gap: 2px;
+  padding: 6px 7px;
+  border-radius: 10px;
+}
+.character-page .status-label {
+  font-size: 9px;
+  line-height: 1.3;
+}
+.character-page .status-tile > strong {
+  font-size: 19px;
+  line-height: 1.15;
+}
+.character-page .status-tile > strong small {
+  font-size: 9.5px;
+}
+.character-page .status-tile .chip {
+  padding: 0 5px;
+  font-size: 8.5px;
+  line-height: 1.5;
+}
+.character-page .status-effect {
+  font-size: 9px;
+  line-height: 1.4;
+}
+.character-page .condition-list {
+  gap: 4px;
+}
+.character-page .condition-list li {
+  gap: 1px;
+  padding: 5px 7px;
+}
+.character-page .condition-list strong {
+  font-size: 12px;
+}
+.character-page .condition-list span {
+  font-size: 9px;
+  line-height: 1.4;
+}
+.character-page .hd-source-list {
+  gap: 0;
+}
+.character-page .hd-source-list li {
+  padding: 3px 0;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+/* =====================================================================
+   Inventory
+   ===================================================================== */
+.inventory-page .currency-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: 12px;
+}
+.inventory-page .currency-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+.inventory-page .currency-icon .icon {
+  width: 18px;
+  height: 18px;
+}
+.inventory-page .currency-card > div:not(.currency-icon) {
+  flex: 0 0 auto;
+}
+.inventory-page .currency-card .kicker {
+  font-size: 9px;
+  line-height: 1.25;
+}
+.inventory-page .currency-value {
+  font-size: 22px;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.inventory-page .currency-hint {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-top: 0;
+  font-size: 9px;
+  line-height: 1.4;
+  text-align: right;
+}
+.inventory-page .inventory-list-card {
+  padding: 7px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.inventory-page .inventory-list-card .section-heading-row {
+  margin-bottom: 0;
+}
+.inventory-page .inventory-list-card .section-title {
+  font-size: 15px;
+}
+.inventory-page .item-list {
+  gap: 4px;
+}
+.inventory-page .item-card {
+  align-items: flex-start;
+  gap: 7px;
+  padding: 5px 6px;
+  border-radius: 11px;
+}
+.inventory-page .item-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+}
+.inventory-page .item-mark .icon {
+  width: 17px;
+  height: 17px;
+}
+.inventory-page .item-main {
+  gap: 2px;
+}
+.inventory-page .item-head {
+  gap: 2px 5px;
+}
+.inventory-page .item-name {
+  font-size: 14px;
+  line-height: 1.25;
+}
+.inventory-page .item-qty {
+  font-size: 11px;
+}
+.inventory-page .item-head .chip {
+  padding: 0 4px;
+  font-size: 8.5px;
+  line-height: 1.5;
+}
+.inventory-page .item-desc {
+  font-size: 10px;
+  line-height: 1.45;
+}
+.inventory-page .item-meta {
+  gap: 0 8px;
+  font-size: 9px;
+  line-height: 1.35;
+}
+.inventory-page .item-disabled {
+  gap: 3px;
+  font-size: 9px;
+  line-height: 1.35;
+}
+.inventory-page .item-action {
+  align-self: center;
+}
+.inventory-page .item-action .btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 9px;
+  font-size: 11.5px;
+}
+.inventory-page .item-tag {
+  font-size: 9px;
+}
+.inventory-page .inventory-note {
+  margin-top: auto;
+  padding-top: 3px;
+  font-size: 9px;
+  line-height: 1.4;
+  gap: 4px;
+}
+.inventory-page .inventory-note .icon {
+  margin-top: 1px;
+  width: 12px;
+  height: 12px;
+}
+.inventory-page .empty-state {
+  gap: 4px;
+  padding: 10px 8px;
+}
+.inventory-page .empty-state-title {
+  font-size: 18px;
+}
+.inventory-page .empty-state-text {
+  font-size: 10.5px;
+  line-height: 1.5;
+  margin-bottom: 3px;
+}
+.inventory-page .empty-state .btn {
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 11.5px;
+}
+
+/* 丹毒 tab */
+.inventory-page .toxicity-card,
+.inventory-page .inventory-guide-card {
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.inventory-page .toxicity-card .section-heading-row {
+  margin-bottom: 0;
+}
+.inventory-page .toxicity-card .section-title,
+.inventory-page .inventory-guide-card .section-title {
+  font-size: 16px;
+}
+.inventory-page .toxicity-head {
+  margin-bottom: 2px;
+  gap: 4px 8px;
+  align-items: baseline;
+  justify-content: flex-start;
+}
+.inventory-page .toxicity-value {
+  font-size: 24px;
+  line-height: 1.15;
+}
+.inventory-page .toxicity-head .muted {
+  font-family: var(--font-ui);
+  font-size: 9.5px;
+  margin-left: auto;
+}
+.inventory-page .toxicity-card .progress {
+  height: 6px;
+}
+.inventory-page .toxicity-facts {
+  display: flex;
+  flex-direction: column;
+  margin-top: 3px;
+}
+.inventory-page .toxicity-facts li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0;
+  border-bottom: 1px dotted var(--line-soft);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+.inventory-page .toxicity-facts li:last-child {
+  border-bottom: 0;
+}
+.inventory-page .toxicity-facts strong {
+  color: var(--text-soft);
+  font-weight: 600;
+}
+.inventory-page .inventory-guide-card .trait-mini-list {
+  margin-top: 2px;
+  gap: 3px;
+}
+.inventory-page .inventory-guide-card .trait-mini-list li {
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+/* =====================================================================
+   Breakthrough modal — internal ScreenTabs, no scrolling
+   ===================================================================== */
+.modal-body:has(> .bt-modal) {
+  display: flex;
+  flex-direction: column;
+}
+.bt-modal {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.bt-modal .screen-tabs {
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: 5px;
+}
+.bt-modal .screen-tabbar {
+  flex: 0 0 auto;
+  min-height: 44px;
+  gap: 4px;
+}
+.bt-modal .screen-tab {
+  min-height: 44px;
+  font-size: 12px;
+}
+.bt-modal .screen-tab-panel {
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: 4px;
+  overflow: hidden;
+}
+.bt-modal .screen-tab-panel > * {
+  flex-shrink: 0;
+}
+.bt-modal .screen-tab-panel > .bt-tab-body {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.bt-tab-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-height: 0;
+  overflow: hidden;
+}
+.bt-tab-body > * {
+  flex-shrink: 0;
+}
+.bt-modal .modal-lead {
+  margin-bottom: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+.bt-modal .bt-chance-block {
+  padding: 7px 9px;
+  border-radius: 11px;
+}
+.bt-modal .chance-display {
+  gap: 1px 7px;
+}
+.bt-modal .chance-label {
+  font-size: 10.5px;
+}
+.bt-modal .chance-number {
+  font-size: 30px;
+  line-height: 1.05;
+}
+.bt-modal .chance-raw {
+  font-size: 9px;
+  line-height: 1.35;
+}
+.bt-modal .chance-bar {
+  height: 6px;
+  margin: 5px 0 0;
+}
+.bt-modal .bt-requirements {
+  margin-top: 0;
+  gap: 0;
+}
+.bt-modal .bt-req-row {
+  padding: 4px 0;
+  gap: 2px 8px;
+  font-size: 11px;
+  line-height: 1.35;
+}
+.bt-modal .bt-req-row > span:first-child {
+  min-width: 40px;
+}
+.bt-modal .req-ok,
+.bt-modal .req-bad {
+  font-size: 10px;
+}
+.bt-modal .inline-warning {
+  margin-top: 0;
+  padding: 5px 8px;
+  gap: 5px;
+  font-size: 10.5px;
+  line-height: 1.45;
+  border-radius: 9px;
+}
+.bt-modal .inline-warning .icon {
+  margin-top: 1px;
+}
+.bt-modal .inline-warning strong {
+  font-weight: 600;
+}
+.bt-modal .field-hint {
+  margin-top: 0;
+  font-size: 9.5px;
+  line-height: 1.45;
+}
+.bt-modal .bt-option {
+  margin-top: 0;
+  padding: 6px 8px;
+  gap: 7px;
+  border-radius: 10px;
+}
+.bt-modal .bt-option input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+}
+.bt-modal .bt-option strong {
+  font-size: 12px;
+}
+.bt-modal .bt-option small {
+  font-size: 10px;
+  line-height: 1.45;
+}
+.bt-modal .bt-option + .bt-option {
+  margin-top: 4px;
+}
+.bt-modal .bt-breakdown {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 12px;
+  row-gap: 0;
+}
+.bt-modal .bt-breakdown .breakdown-row {
+  padding: 2.5px 0;
+  gap: 6px;
+  font-size: 10px;
+  line-height: 1.35;
+}
+.bt-modal .bt-breakdown .breakdown-row--total {
+  grid-column: 1 / -1;
+  padding-top: 5px;
+}
+.bt-modal .bt-breakdown .breakdown-row strong {
+  font-size: 10px;
+}
+.bt-modal .empty-note {
+  padding: 4px 0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* =====================================================================
+   Slightly taller phones: let the decks breathe a little.
+   ===================================================================== */
+@media (min-height: 761px) {
+  .cultivation-page,
+  .character-page,
+  .inventory-page {
+    gap: 8px;
+  }
+  .cultivation-tabs,
+  .character-tabs,
+  .inventory-tabs {
+    gap: 7px;
+  }
+  .practice-deck-body,
+  .screen-tab-panel > .practice-deck {
+    gap: 7px;
+  }
+  .cultivation-page .realm-panel,
+  .character-page .profile-card,
+  .character-page .identity-card,
+  .character-page .origin-card,
+  .character-page .attr-card,
+  .character-page .resist-card,
+  .character-page .status-overview-card,
+  .character-page .conditions-card,
+  .character-page .hd-card,
+  .cultivation-page .cult-status-card,
+  .cultivation-page .conditions-card,
+  .cultivation-page .cult-formula-card,
+  .cultivation-page .pills-card,
+  .cultivation-page .breakthrough-card,
+  .inventory-page .toxicity-card,
+  .inventory-page .inventory-guide-card {
+    padding: 11px 13px;
+  }
+  .cultivation-page .action-deck-card {
+    padding: 3px 10px;
+  }
+  .cultivation-page .action-row {
+    min-height: 54px;
+    padding: 4px 0;
+  }
+  .character-page .attr-tile {
+    padding: 8px 4px;
+  }
+  .character-page .status-tile {
+    padding: 8px 9px;
+  }
+  .inventory-page .item-card {
+    padding: 7px 8px;
+  }
+}

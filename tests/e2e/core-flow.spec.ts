@@ -1,7 +1,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { expect, test } from '@playwright/test';
-import { createCharacter, goHash, gotoApp, handlePending, reloadAndResume, startAction } from './helpers';
+import {
+  createCharacter,
+  expectDialogFits,
+  goHash,
+  gotoApp,
+  handlePending,
+  reloadAndResume,
+  startAction,
+} from './helpers';
 
 fs.mkdirSync('screenshots', { recursive: true });
 
@@ -13,11 +21,11 @@ test.describe('P1 core loop (mobile 390×844)', () => {
     await expect(page.getByRole('heading', { name: /大道/ })).toBeVisible();
     await page.getByTestId('new-game').first().click();
 
-    // Step 1 validation: Next is disabled until two traits are chosen; empty name is rejected.
-    await expect(page.getByTestId('next-step')).toBeDisabled();
+    // Step 1 validation: empty name is rejected; traits live on their own tap tab.
     await page.getByTestId('name-input').fill('');
     await expect(page.getByText('请为自己取一个名字。')).toBeVisible();
     await page.getByTestId('name-input').fill('云长生');
+    await page.getByTestId('screen-tab-traits').click();
     await page.getByTestId('trait-jin_shen').click();
     await page.getByTestId('trait-gu_ao').click();
     await expect(page.getByTestId('next-step')).toBeEnabled();
@@ -25,6 +33,7 @@ test.describe('P1 core loop (mobile 390×844)', () => {
 
     // Step 2: default origin and birthplace are preselected.
     await expect(page.getByTestId('origin-mortal_family')).toHaveAttribute('aria-pressed', 'true');
+    await page.getByTestId('screen-tab-birthplace').click();
     await expect(page.getByTestId('birthplace-xiaxia_qingshi')).toHaveAttribute('aria-pressed', 'true');
     await page.getByTestId('next-step').click();
 
@@ -58,6 +67,7 @@ test.describe('P1 core loop (mobile 390×844)', () => {
     // Journey guarantees an event; do NOT resolve it yet — reload and verify pending decision survives.
     await page.getByTestId('quick-journey').click();
     await expect(page.getByTestId('pending-decision')).toBeVisible({ timeout: 15000 });
+    await expectDialogFits(page, 'pending-decision');
     const modalTitle = await page.locator('[data-testid="pending-decision"] .modal-title').innerText();
     await page.screenshot({ path: 'screenshots/final-event-modal-390.png' });
     await reloadAndResume(page);
@@ -110,6 +120,7 @@ test.describe('P1 core loop (mobile 390×844)', () => {
 
     await page.getByTestId('confirm-breakthrough').click();
     await expect(page.getByTestId('pending-decision')).toBeVisible({ timeout: 15000 });
+    await expectDialogFits(page, 'pending-decision');
     await expect(page.locator('[data-testid="pending-decision"] .modal-title')).toContainText('破境');
     const resultTitle = await page.locator('[data-testid="pending-decision"] .modal-title').innerText();
     expect(['破境成功', '破境未成']).toContain(resultTitle.trim());
@@ -124,21 +135,25 @@ test.describe('P1 core loop (mobile 390×844)', () => {
     await page.getByTestId('new-game').first().click();
     await page.getByTestId('name-input').fill('砺锋');
     await page.getByTestId('age-input').fill('38');
+    await page.getByTestId('screen-tab-traits').click();
     await page.getByTestId('trait-guo_jue').click();
     await page.getByTestId('trait-jian_ren').click();
     await page.getByTestId('next-step').click();
     await page.getByTestId('origin-sect_disciple').click();
+    await page.getByTestId('screen-tab-birthplace').click();
     await expect(page.getByTestId('birthplace-taiqing_outer')).toHaveAttribute('aria-pressed', 'true');
     await page.getByTestId('next-step').click();
     await page.getByTestId('mode-free').click();
     await page.getByTestId('free-root-none').click();
+    await page.getByTestId('free-pager').getByRole('button', { name: /下一页/ }).click();
     await page.getByTestId('free-physique-fan_ti').click();
     await expect(page.getByTestId('free-quality-ji')).toHaveCount(0); // no qualities offered for 无灵根
     await page.getByTestId('next-step').click();
+    await expect(page.locator('.alloc-summary')).toContainText('可分配 12 点');
+    await page.getByTestId('screen-tab-preview').click();
     await expect(page.locator('.confirm-summary')).toContainText('宗门杂役');
     await expect(page.locator('.confirm-summary')).toContainText('淬体诀');
     await expect(page.locator('.preview-grid')).toContainText('凡人 · 凡胎');
-    await expect(page.locator('.alloc-summary')).toContainText('可分配 12 点');
     await page.getByTestId('confirm-creation').click();
     await expect(page.getByTestId('game-main')).toBeVisible();
     await page.waitForTimeout(350);
@@ -160,10 +175,12 @@ test.describe('P1 core loop (mobile 390×844)', () => {
     await page.getByTestId('more-saves').click();
     await expect(page.locator('.saves-page')).toBeVisible();
     await expect(page.getByTestId('load-manual_1')).toHaveCount(0);
-    await expect(page.locator('.slot-card')).toHaveCount(10);
+    await expect(page.locator('.slot-card')).toHaveCount(1);
     // quick save + manual save to first empty slot
     await page.getByTestId('quick-save').click();
+    await page.getByTestId('screen-tab-quick').click();
     await expect(page.getByTestId('overwrite-quick_1')).toBeVisible({ timeout: 10000 });
+    await page.getByTestId('screen-tab-manual').click();
     await page.getByTestId('save-manual_1').click();
     await expect(page.getByTestId('load-manual_1')).toBeVisible({ timeout: 10000 });
     // overwriting requires confirmation

@@ -10,8 +10,10 @@ import {
 } from '../../app/save/coordinator';
 import type { ImportResult, SaveEnvelope } from '../../app/save/format';
 import { useSession } from '../../app/session';
-import { Chip, ConfirmDialog, Icon, Modal, PageHead } from '../components/common';
+import { Chip, ConfirmDialog, Icon, Modal, PageHead, Pager, ScreenTabs } from '../components/common';
 import { formatUpdatedAt } from '../helpers';
+
+let lastManualPage = 0;
 
 interface ConfirmState {
   title: string;
@@ -53,6 +55,13 @@ export function SavesPage() {
   const [importTarget, setImportTarget] = useState('manual_1');
   const [importError, setImportError] = useState<string | null>(null);
   const [importing, setImporting] = useState(false);
+  const [autoPage, setAutoPage] = useState(0);
+  const [manualPage, setManualPageState] = useState(lastManualPage);
+  const [saveTab, setSaveTab] = useState('manual');
+  const setManualPage = (next: number) => {
+    lastManualPage = next;
+    setManualPageState(next);
+  };
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -166,6 +175,8 @@ export function SavesPage() {
     const ok = await importEnvelope(importResult.envelope, importTarget);
     setImporting(false);
     if (ok) {
+      setSaveTab('manual');
+      setManualPage(Math.max(0, MANUAL_SLOTS.indexOf(importTarget)));
       setImportResult(null);
     }
   };
@@ -270,24 +281,21 @@ export function SavesPage() {
     );
   };
 
-  const sortedAutos = [...saves.filter((env) => env.slotKind === 'auto')].sort((a, b) => (b.updatedAt ?? '').localeCompare(a.updatedAt ?? ''));
-
   return (
     <div className="page saves-page">
       <PageHead
         eyebrow="存档 · 本地命簿"
-        title="把此世，好好收好"
-        lead="自动档保留最新 3 份，手动档 6 槽，另有一份快速档。存档只在此浏览器本地，跨设备或跨来源请用导出/导入。"
+        title="本地命簿"
         actions={
           <div className="saves-head-actions">
             {world && (
-              <button type="button" className="btn btn-secondary" onClick={beginQuickSave} disabled={busy} data-testid="quick-save">
+              <button type="button" className="btn btn-secondary btn-sm" onClick={beginQuickSave} disabled={busy} data-testid="quick-save">
                 <Icon name="save" size={16} />
                 快速保存
               </button>
             )}
             {!world && (
-              <button type="button" className="btn btn-secondary" onClick={() => void goTitle()}>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={() => void goTitle()}>
                 <Icon name="arrowLeft" size={16} />
                 返回标题
               </button>
@@ -305,17 +313,16 @@ export function SavesPage() {
 
       <div className="saves-toolbar card">
         <div className="saves-toolbar-text">
-          <Icon name="save" size={18} />
           <span>
             {world
-              ? `当前命簿：${world.characters.find((c) => c.id === world.playerId)?.name ?? '—'} · 行动后会自动写入自动档`
-              : '当前未载入命簿。可读取本地存档，或从文件导入。'}
+              ? `当前：${world.characters.find((c) => c.id === world.playerId)?.name ?? '—'} · 自动存档`
+              : '未载入命簿 · 可读取或导入'}
           </span>
         </div>
         <div className="saves-toolbar-buttons">
           <label className="btn btn-secondary file-button">
             <Icon name="upload" size={16} />
-            导入存档
+            导入
             <input
               ref={fileInputRef}
               type="file"
@@ -327,7 +334,7 @@ export function SavesPage() {
           </label>
           <button type="button" className="btn btn-quiet" onClick={() => void refreshSaves()} data-testid="refresh-saves">
             <Icon name="reset" size={15} />
-            刷新列表
+            刷新
           </button>
         </div>
       </div>
@@ -339,47 +346,75 @@ export function SavesPage() {
         </div>
       )}
 
-      <div className="saves-note-grid">
-        <div className="saves-note">
-          <Icon name="save" size={16} />
-          <span>自动：每个检查点、行动结束、事件选择后写入；最新 3 份轮换。</span>
-        </div>
-        <div className="saves-note">
-          <Icon name="download" size={16} />
-          <span>导出得到完整命簿 JSON；导入时会校验格式、版本与校验和，不执行文件内容。</span>
-        </div>
-        <div className="saves-note">
-          <Icon name="eye" size={16} />
-          <span>不同浏览器、不同来源或换设备不会自动共享存档。</span>
-        </div>
-      </div>
-
-      <section aria-labelledby="auto-heading">
-        <div className="section-heading-row">
-          <h2 id="auto-heading" className="section-title">
-            <span className="section-mark" aria-hidden="true" />
-            自动存档
-          </h2>
-          <span className="muted">最近 {sortedAutos.length} / 3</span>
-        </div>
-        <div className="slot-grid slot-grid--auto">{AUTO_SLOTS.map((slotId) => renderSlot(slotId, true))}</div>
-      </section>
-
-      <section aria-labelledby="manual-heading">
-        <div className="section-heading-row">
-          <h2 id="manual-heading" className="section-title">
-            <span className="section-mark" aria-hidden="true" />
-            手动存档与快速档
-          </h2>
-          <span className="muted">手动 6 槽 · 快速 1 档</span>
-        </div>
-        <div className="slot-grid">{renderSlot(QUICK_SLOT)}</div>
-        <div className="slot-grid slot-grid--manual">{MANUAL_SLOTS.map((slotId) => renderSlot(slotId))}</div>
-      </section>
-
-      <p className="field-hint saves-footer-note">
-        <Icon name="warning" size={14} /> 清空浏览器站点数据或使用无痕模式会丢失本地存档。重要进度请定期导出备份。P1 不提供云存档。
-      </p>
+      <ScreenTabs
+        ariaLabel="存档分类"
+        initialId="manual"
+        activeId={saveTab}
+        onActiveChange={setSaveTab}
+        items={[
+          {
+            id: 'manual',
+            label: '手动',
+            badge: '6',
+            content: (
+              <div className="saves-deck">
+                <Pager
+                  page={Math.min(manualPage, MANUAL_SLOTS.length - 1)}
+                  total={MANUAL_SLOTS.length}
+                  onChange={setManualPage}
+                  label="手动存档"
+                  testId="saves-manual-pager"
+                />
+                <div className="slot-grid slot-grid--single">
+                  {renderSlot(MANUAL_SLOTS[Math.min(manualPage, MANUAL_SLOTS.length - 1)])}
+                </div>
+              </div>
+            ),
+          },
+          {
+            id: 'auto',
+            label: '自动',
+            badge: '3',
+            content: (
+              <div className="saves-deck">
+                <Pager
+                  page={Math.min(autoPage, AUTO_SLOTS.length - 1)}
+                  total={AUTO_SLOTS.length}
+                  onChange={setAutoPage}
+                  label="自动存档"
+                  testId="saves-auto-pager"
+                />
+                <div className="slot-grid slot-grid--single">
+                  {renderSlot(AUTO_SLOTS[Math.min(autoPage, AUTO_SLOTS.length - 1)], true)}
+                </div>
+                <p className="saves-inline-note">每个检查点、行动结束、事件选择后自动写入；最新 3 份轮换。</p>
+              </div>
+            ),
+          },
+          {
+            id: 'quick',
+            label: '快速',
+            content: (
+              <div className="saves-deck">
+                <div className="slot-grid slot-grid--single">{renderSlot(QUICK_SLOT)}</div>
+                <p className="saves-inline-note">快速档只有一个槽位，可在行动途中快速落笔。</p>
+              </div>
+            ),
+          },
+          {
+            id: 'info',
+            label: '说明',
+            content: (
+              <div className="saves-info card">
+                <p><Icon name="save" size={15} /> 手动 6 槽、快速 1 档、自动 3 份轮换；存档只存在此浏览器本地。</p>
+                <p><Icon name="download" size={15} /> 导出的 JSON 含完整命簿；导入前会校验格式、版本与校验和，不会执行文件内容。</p>
+                <p><Icon name="eye" size={15} /> 不同浏览器、来源或设备不会自动共享；清站点数据或无痕模式会丢失本地档。</p>
+                <p><Icon name="warning" size={15} /> 重要进度请定期导出；当前不提供云存档。</p>
+              </div>
+            ),
+          },
+        ]}
+      />
 
       {confirm && (
         <ConfirmDialog

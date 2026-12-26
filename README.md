@@ -2,8 +2,10 @@
 
 > **单机 · 离线 · 移动端优先 · 文字修仙人生模拟器**  
 > **P2A「世界一角」公测预览版 · v0.2.0**（含 P1「核心修炼卷」）  
-> **在线试玩：https://mgnb666-git.github.io/daodao-changsheng/** · 源码：https://github.com/mgnb666-git/daodao-changsheng  
-> 已部署到 GitHub Pages；Actions 记录：验证（typecheck/unit/P2A integration/build）→ 真实浏览器 E2E → 部署，2026-12-25 首轮成功。公测边界与反馈见 [docs/07-P2A-公测上传与反馈指引.md](./docs/07-P2A-公测上传与反馈指引.md)。
+> **在线试玩：https://mgnb666-git.github.io/dadao-changsheng/** · 源码：https://github.com/mgnb666-git/dadao-changsheng  
+> 已部署到 GitHub Pages；Actions 记录：验证（typecheck/unit/P2A integration/build）→ 真实浏览器 E2E → 部署，2026-12-25 首轮成功；**2026-12-26 移动端一屏化改版 + 可点击玄洲七域舆图**已上线，仓库已更名为 `dadao-changsheng`。公测边界与反馈见 [docs/07-P2A-公测上传与反馈指引.md](./docs/07-P2A-公测上传与反馈指引.md)。
+
+> **2026-12-26 公测改版（用户试玩反馈）：** ① 仓库/Pages 名由 `daodao-changsheng` 更正为 **`dadao-changsheng`**（旧链接失效，以本页地址为准）；② 手机端改为**固定一屏、一屏一视图**：所有页面/页签/详情/弹窗都不再上下滚动，改由点击页签、翻页、详情面板切换内容；压缩顶栏为「日期 · 地点」，移除各页大标题、长导语与重复日期；淘汰旧的 `P1「核心修炼卷」` 式长文档页面；③ 新增**整屏可交互玄洲七域 SVG 舆图**：七域/十六子地点/八条路线/当前位置/人物与天下事标记，点地点看详情、步行或选路线出行（保留真实耗时/端点规则）。详见 [docs/08-P2A-一屏改版说明-2026-12-26.md](./docs/08-P2A-一屏改版说明-2026-12-26.md)。
 
 > 公测说明：[docs/06-P2A-可玩版说明-v1.0.md](./docs/06-P2A-可玩版说明-v1.0.md) · 上传与试玩反馈：[docs/07-P2A-公测上传与反馈指引.md](./docs/07-P2A-公测上传与反馈指引.md)（开发交接/内部状态文件保留在本地，不随公测仓库上传）。
 > **当前进展（2026-12-25）：** P1 已获用户人工试玩验收通过；S0–S7 存档基础设施试验已完成并保留证据。用户随后全权授权并要求直接交付 **P2 可游玩版本**，现进入 **P2A 公测预览版 v0.2.0**：**P2A「世界一角」可玩纵切默认开启**——7 区 / 16 子地点 / 8 路线、24 NPC、探索、关系互动、1v1 回合战斗、四类天下事件、舆图/众生/天下纪事页面与五底导均已可玩。界面版本已更新为 `P2A · v0.2.0`；内容版本 `p2a-1.0.0`；存档结构仍为 **v1 + 附加 `world.p2a` 过渡**（旧 P1 内容版本 `p1-1.0.0` 可读/可导入）。说明与上手路线见 [P2A 可玩版说明](./docs/06-P2A-可玩版说明-v1.0.md)；上传 GitHub 与试玩反馈见 [公测上传与反馈指引](./docs/07-P2A-公测上传与反馈指引.md)；内容契约候选稿见 [P2A-0 内容数据冻结](./docs/05-P2A-0-内容数据冻结-v1.0.md)。完整 P2A v2 schema / 正式迁移 / 全量门禁尚未完成，本版为可玩纵切而非全量验收。
@@ -25,7 +27,7 @@ P1 是一个**真实可玩的最小纵切**，不是页面样机：
 - **破境**：小境基础 85%；大境基础率 65/40/32/…；悟性/根骨/心境/气运、法门、体质、性格、心魔、伤势、丹毒全部参与成功率。可选**筑基丹**（+20 个百分点、失败严重度 −1）与**强行冲关**（+10 个百分点、失败严重度 +1）。失败分档：修为倒退、轻伤、重伤、经脉受损、寿元亏空、心魔增长、走火入魔、身死。
 - **个人事件**：8 个数据驱动事件（行商问路、古碑残文、寒潭灵草、地火余烬、心魔低语、山野妖兽、溪畔药农、洞府遗珍）；条件/权重/冷却/因果偏置/属性检定/失败后果/一次性事件；尘缘历练必遇，30 日修炼块末概率遇事。
 - **完整本地存档**：IndexedDB；自动档 3 份轮换、手动档 6 槽、快速档 1 份；读取、覆盖确认、删除确认、导出 JSON、导入校验、SHA-256 校验和、版本/结构校验、挂起事件与待确认结果恢复、长行动检查点。
-- **移动优先 UI**：360–430 单列 + 底部导航；768 平板；≥1024 左侧栏；≥1440 右侧人物/近事栏；六视口 + 手机横屏；触控目标 ≥44px；安全区；弹窗手机全屏、内部滚动；无 hover-only。
+- **一屏式移动优先 UI（2026-12-26 公测改版）**：360×640 起固定一屏，页面与弹窗不滚动；洞府/修行/人物/行囊/存档/帮助用点击页签、翻页或详情切换；顶栏只保留日期·地点与入口；触控目标 ≥44px；安全区；横屏手机显示「请竖屏」提示。≥768 保留底部导航，≥1024 左侧栏，≥1440 右侧人物/近事栏。
 - **可访问性与键盘**：语义标签、focus-visible、弹窗 focus trap、Esc 关闭可关闭对话框；Alt+1…5 页面切换；axe-core 关键页扫描通过。
 - **死亡与结局**：寿元耗尽、伤重不治、突破身死；展示终页、生平纪要；可读档或另起新一世。
 
@@ -66,7 +68,7 @@ pnpm dev
 ```bash
 pnpm build          # tsc --noEmit && vite build → dist/
 pnpm preview        # 根路径静态预览 http://127.0.0.1:4173
-pnpm serve:dist     # 模拟 GitHub Pages 项目子路径 http://127.0.0.1:4174/daodao-changsheng/
+pnpm serve:dist     # 模拟 GitHub Pages 项目子路径 http://127.0.0.1:4174/dadao-changsheng/
 ```
 
 GitHub Pages 子路径验证（在 `pnpm build`、`pnpm serve:dist` 已启动的情况下）：
@@ -117,24 +119,28 @@ E2E 的 `playwright.config.ts` 会自动复用已运行的 dev server；若未�
 
 ---
 
-## 4. 界面截图
+## 4. 界面截图（2026-12-26 一屏改版）
 
-| 手机 · 洞府 360 | 手机 · 事件抉择 390 | 宽屏 · 洞府 1366 |
+| 手机 · 洞府 390 | 手机 · 可点击舆图 390 | 手机 · 江湖 390 |
 | --- | --- | --- |
-| ![home 360](./docs/screenshots/home-360.png) | ![event 390](./docs/screenshots/event-modal-390.png) | ![home 1366](./docs/screenshots/home-1366.png) |
+| ![home 390](./docs/screenshots/home-390.png) | ![map 390](./docs/screenshots/map-390.png) | ![npcs 390](./docs/screenshots/npcs-390.png) |
 
-| 创建 · 命格 | 创建 · 定命 | 破境推演 |
+| 手机 · 修行 390 | 手机 · 天下纪事 390 | 创建 · 命格 390 |
 | --- | --- | --- |
-| ![create fate](./docs/screenshots/create-fate-390.png) | ![create attributes](./docs/screenshots/create-attributes-390.png) | ![breakthrough modal](./docs/screenshots/breakthrough-modal-390.png) |
+| ![cultivation 390](./docs/screenshots/cultivation-390.png) | ![worldlog 390](./docs/screenshots/worldlog-390.png) | ![create fate](./docs/screenshots/create-fate-390.png) |
 
-完整截图见 [docs/screenshots](./docs/screenshots)。1920 宽屏含右侧人物与近事栏；手机横屏 844×390 通过无横向溢出、布局与触控目标检查，弹窗内部滚动在 360×800 验证。
+| 宽屏 · 洞府 1366 | 破境推演 390 | 手机横屏提示 |
+| --- | --- | --- |
+| ![home 1366](./docs/screenshots/home-1366.png) | ![breakthrough modal](./docs/screenshots/breakthrough-modal-390.png) | ![landscape gate](./docs/screenshots/home-landscape.png) |
+
+其余改版后截图见 [docs/screenshots](./docs/screenshots)：`map-360.png`、`npc-detail-360.png`、`worldlog-360.png`、`saves-360.png`、`create-traits-390.png`、`create-attributes-390.png` 等。手机端固定一屏、不滚动，详情靠点击/翻页；横屏显示「请竖屏」提示；1920 宽屏含右侧人物与近事栏。部分旧版截图保留为历史记录（见 `docs/08`）。
 
 ---
 
 ## 5. 数据与逻辑分离 · 目录结构
 
 ```
-daodao-changsheng/
+dadao-changsheng/
 ├─ docs/
 │  ├─ 00-策划案与技术架构-v0.3.md          # 当前需求与总体设计（v0.2 为旧版快照）
 │  ├─ 01-P0-数值与契约冻结-v1.0.md          # P0 冻结包（P1 唯一实现依据）
@@ -202,7 +208,7 @@ daodao-changsheng/
 | axe-core（wcag2a/aa/21a/21aa） | E2E 自动扫描标题、洞府、修炼；扩展本地扫描另覆盖创建四步、人物、行囊、更多、存档、帮助：均 **0 违规** |
 | 七视口 + 横屏 | 360×800、390×844、430×932、768×1024、1366×768、1920×1080、844×390：无横向溢出；底导/侧栏/右栏断点正确；触控目标 ≥44px |
 | 手机弹窗 | 360×800 全屏、高度不超视口、`.modal-body` 内部滚动、背景锁滚；Esc/焦点循环 |
-| 子路径构建 | `dist/` 经 `scripts/serve-dist.mjs` 挂在 `/daodao-changsheng/`：标题/创建页正常，**0 失败请求 / 0 console error** |
+| 子路径构建 | `dist/` 经 `scripts/serve-dist.mjs` 挂在 `/dadao-changsheng/`：标题/创建页正常，**0 失败请求 / 0 console error** |
 | 长周期模拟 | 基准：凡人 1400 日→22 岁、炼气 2431 日→29 岁、筑基 5235 日→43 岁；种子化实际通关 凡人→筑基 可达（含失败/恢复），无灵根体修可达炼气；同种子重放 JSON 全等 |
 | 构建 | `vite build` 通过；`dist/index.html`、`assets/*.js`/`*.css`、`favicon.svg`、`.nojekyll` |
 
@@ -214,10 +220,11 @@ daodao-changsheng/
 
 ## 8. 在线公测与后续发布
 
-- **在线试玩：** https://mgnb666-git.github.io/daodao-changsheng/
-- **源码仓库：** https://github.com/mgnb666-git/daodao-changsheng
+- **在线试玩：** https://mgnb666-git.github.io/dadao-changsheng/
+- **源码仓库：** https://github.com/mgnb666-git/dadao-changsheng
 - **部署方式：** GitHub Pages（Source: GitHub Actions）。`.github/workflows/deploy-pages.yml` 在推送到 `main` 时运行：`typecheck → unit → P2A integration → build → Playwright E2E → 上传 Pages artifact → 部署`。
 - **2026-12-25 首轮部署：** `verify`、`e2e`、`deploy` 三个作业全部成功，站点已上线（公测预览版）。
+- **2026-12-26 更名与改版：** 仓库/Pages 改为 `dadao-changsheng`（旧 `daodao-changsheng` 链接失效）；一屏不滚动 UI 与整屏可点击七域舆图已合并并重新部署。
 - **使用指引：** 上传/反馈步骤与给试玩者的话术见 [docs/07-P2A-公测上传与反馈指引.md](./docs/07-P2A-公测上传与反馈指引.md)；发布/回滚/迁移说明见 [docs/03-发布与GitHub-Pages说明.md](./docs/03-发布与GitHub-Pages说明.md)。
 - **注意：** `node_modules/`、`dist/`、`release/`、`test-results/`、`screenshots/`、玩家存档与密钥不随仓库上传；Pages 由 Actions 在云端重新构建。
 - 本次上传与部署由用户授权、在用户 Edge 浏览器会话内完成；未使用/未保存任何 Token 或密码。
@@ -229,7 +236,7 @@ daodao-changsheng/
 - P1 验收只覆盖 **凡人 → 炼气 → 筑基**；金丹及以上数据可运算但未调校/未验收（帮助页已注明 P1 范围；界面没有硬性境界上限提示）。不要用高境体验评价 P1 完整度。
 - P1 的 8 个个人事件保留；P2A 公测版新增 7 区/16 子地点/8 路线、24 NPC、1v1 战斗与 4 类天下事件，但仍是可玩纵切：不含宗门/任务/功法/百艺/装备/道侣/轮回等，也不是 v0.2.5 全量 P2A 验收。
 - 当前为 **P2A 公测预览版**：`CONTENT_VERSION=p2a-1.0.0`、`APP_VERSION=0.2.0`；存档 schema 仍为 **v1 + 附加 `world.p2a`**（正式 v2 迁移/备份尚未实现）。旧 P1 内容版本 `p1-1.0.0` 可读/可导入，读入后补齐 P2 状态，下一次保存写 P2A 内容版本；未知/更高版本会被清晰拒绝。
-- 自动 axe 断言只覆盖标题/洞府/修炼；扩展本地扫描另覆盖创建四步/人物/行囊/更多/存档/帮助（全部 0 违规）；终页、弹窗内部状态与未开启的服务状态仍为人工检查。E2E 使用系统 Chrome 131 本机验证；其它浏览器（Firefox/Safari）未在本次验证范围。
+- 自动 axe 断言覆盖标题/洞府/修炼/舆图/江湖/纪事；`one-screen.spec.ts` 逐页/逐页签/详情/弹窗检查无上下滚动、无裁剪、无 <44px 触控目标；`responsive.spec.ts` 覆盖 360×640～1920×1080 七种竖屏/桌面视口与横屏旋转提示。E2E 使用系统 Chrome 131 本机验证；其它浏览器（Firefox/Safari）未在本次验证范围。
 - 字体只使用系统字体栈（无外链加载）；不同系统字形略有差异。
 - PWA 离线壳、云存档、导入旧版存档、装备/交易/炼丹属于后续阶段。
 - 公测源码由用户授权上传 GitHub；Playwright 的 `webServer` 在 CI 自动启动 dev server；本机验证时复用了已启动的 Vite 服务。开发交接/内部状态文件（PROJECT_STATE 等）保留在本地，不随公测仓库上传。
@@ -238,7 +245,8 @@ daodao-changsheng/
 
 ## 10. 文档与变更
 
-- [P2A「世界一角」公测预览版 v0.2.0 说明](./docs/06-P2A-可玩版说明-v1.0.md) — 当前可玩范围、上手路线、边界与证据
+  - [P2A 一屏改版与七域舆图说明（2026-12-26）](./docs/08-P2A-一屏改版说明-2026-12-26.md) — 用户反馈、仓库更名、一屏 UI、地图、验证
+  - [P2A「世界一角」公测预览版 v0.2.0 说明](./docs/06-P2A-可玩版说明-v1.0.md) — 当前可玩范围、上手路线、边界与证据
 - [P2A 公测上传与反馈指引](./docs/07-P2A-公测上传与反馈指引.md) — 上传 GitHub / Pages / 给试玩者的说明与反馈清单
 - [P2A-0 内容数据冻结候选稿](./docs/05-P2A-0-内容数据冻结-v1.0.md) — 从 v0.2.5 提取的内容/契约候选；实际落地以 docs/06 为准
 - [v0.3 策划案与技术架构](./docs/00-策划案与技术架构-v0.3.md) — 需求与总体设计

@@ -1,8 +1,9 @@
+import { useState } from 'react';
 import { BIRTHPLACE_BY_ID, ORIGIN_BY_ID } from '../../content';
 import { APP_VERSION } from '../../app/version';
 import { formatRealmLabel, formatWorldDate, getAge, getLifespanYears, getMaxHp, getMaxQi } from '../../engine';
 import { useSession } from '../../app/session';
-import { Icon, Seal } from '../components/common';
+import { Icon, Pager, ScreenTabs, Seal } from '../components/common';
 
 export function EndingScreen() {
   const world = useSession((s) => s.world);
@@ -10,6 +11,7 @@ export function EndingScreen() {
   const goTitle = useSession((s) => s.goTitle);
   const navigate = useSession((s) => s.navigate);
   const busy = useSession((s) => s.busy);
+  const [historyPage, setHistoryPage] = useState(0);
   if (!world || !world.ending) return null;
   const player = world.characters.find((c) => c.id === world.playerId) ?? world.characters[0];
   const ending = world.ending;
@@ -22,6 +24,8 @@ export function EndingScreen() {
   const days = world.clock.absoluteDay;
   const maxHp = getMaxHp(player);
   const maxQi = getMaxQi(player);
+  const safeHistoryPage = Math.min(historyPage, Math.max(0, keyHistory.length - 1));
+  const historyEntry = keyHistory[safeHistoryPage];
 
   return (
     <div className="ending-screen">
@@ -35,67 +39,79 @@ export function EndingScreen() {
       </header>
 
       <main className="ending-main">
-        <section className="ending-hero">
-          <p className="ending-kicker">{formatWorldDate(world.clock.absoluteDay)} · 命簿终页</p>
-          <div className="ending-seal" aria-hidden="true">
-            <Seal>终</Seal>
-          </div>
-          <h1 className="ending-title">{ending.title}</h1>
-          <p className="ending-name">
-            {player.name} <span>·</span> {player.originLabel}
-          </p>
-          <p className="ending-dates">
-            享年 {age} 岁 · 止于 {formatRealmLabel(player)} · 此世共 {days.toLocaleString('zh-CN')} 日
-          </p>
-          <p className="ending-desc">{ending.description}</p>
-          <blockquote className="ending-quote">
-            “{origin.subtitle}。”
-          </blockquote>
-        </section>
-
-        <section className="ending-panel" aria-label="此世纪要">
-          <div className="ending-stats">
-            <div>
-              <span>寿元上限</span>
-              <strong>{getLifespanYears(player)} 岁</strong>
-            </div>
-            <div>
-              <span>止步境界</span>
-              <strong>{formatRealmLabel(player)}</strong>
-            </div>
-            <div>
-              <span>生命 / 灵力</span>
-              <strong>{Math.max(0, Math.floor(player.hp))} / {Math.max(0, Math.floor(player.qi))}</strong>
-            </div>
-            <div>
-              <span>心魔 / 因果</span>
-              <strong>{player.heartDemon} / {player.karma > 0 ? `+${player.karma}` : player.karma}</strong>
-            </div>
-          </div>
-          <p className="field-hint">
-            出身：{origin.name} · 出生地：{BIRTHPLACE_BY_ID[player.birthPlaceId]?.name ?? '未知'} · 主修：{player.method.name} · 灵根：{player.root.typeId === 'none' ? '无灵根（以体入道）' : '有灵根'} · 生命上限 {maxHp} · 灵力上限 {maxQi}
-          </p>
-
-          <h2 className="section-title ending-history-title">
-            <span className="section-mark" aria-hidden="true" />
-            此世行迹
-          </h2>
-          {keyHistory.length ? (
-            <ol className="ending-history">
-              {keyHistory.map((entry) => (
-                <li key={entry.id}>
-                  <span className="ending-history-date">{formatWorldDate(entry.day)}</span>
-                  <div>
-                    <strong>{entry.title}</strong>
-                    <p>{entry.body.length > 150 ? `${entry.body.slice(0, 150)}…` : entry.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          ) : (
-            <p className="empty-note">此世未曾留下多少痕迹，像一场安静的春梦。</p>
-          )}
-        </section>
+        <ScreenTabs
+          ariaLabel="终页内容"
+          initialId="finale"
+          items={[
+            {
+              id: 'finale',
+              label: '终章',
+              content: (
+                <div className="ending-finale">
+                  <section className="ending-hero">
+                    <p className="ending-kicker">{formatWorldDate(world.clock.absoluteDay)} · 命簿终页</p>
+                    <h1 className="ending-title">{ending.title}</h1>
+                    <p className="ending-name">
+                      {player.name} <span>·</span> {player.originLabel}
+                    </p>
+                    <p className="ending-dates">
+                      享年 {age} 岁 · 止于 {formatRealmLabel(player)} · 此世共 {days.toLocaleString('zh-CN')} 日
+                    </p>
+                    <p className="ending-desc">{ending.description}</p>
+                    <blockquote className="ending-quote">“{origin.subtitle}。”</blockquote>
+                  </section>
+                  <section className="ending-panel" aria-label="此世纪要">
+                    <div className="ending-stats">
+                      <div>
+                        <span>寿元上限</span>
+                        <strong>{getLifespanYears(player)} 岁</strong>
+                      </div>
+                      <div>
+                        <span>止步境界</span>
+                        <strong>{formatRealmLabel(player)}</strong>
+                      </div>
+                      <div>
+                        <span>生命 / 灵力</span>
+                        <strong>{Math.max(0, Math.floor(player.hp))} / {Math.max(0, Math.floor(player.qi))}</strong>
+                      </div>
+                      <div>
+                        <span>心魔 / 因果</span>
+                        <strong>{player.heartDemon} / {player.karma > 0 ? `+${player.karma}` : player.karma}</strong>
+                      </div>
+                    </div>
+                    <p className="field-hint">
+                      出身：{origin.name} · 出生地：{BIRTHPLACE_BY_ID[player.birthPlaceId]?.name ?? '未知'} · 主修：{player.method.name} · 灵根：{player.root.typeId === 'none' ? '无灵根（以体入道）' : '有灵根'} · 生命上限 {maxHp} · 灵力上限 {maxQi}
+                    </p>
+                  </section>
+                </div>
+              ),
+            },
+            {
+              id: 'history',
+              label: `行迹 ${keyHistory.length}`,
+              content: keyHistory.length ? (
+                <div className="ending-history-deck">
+                  <Pager
+                    page={safeHistoryPage}
+                    total={keyHistory.length}
+                    onChange={setHistoryPage}
+                    label="此世行迹"
+                    testId="ending-history-pager"
+                  />
+                  {historyEntry && (
+                    <article className="ending-history-entry">
+                      <p className="ending-history-date">{formatWorldDate(historyEntry.day)}</p>
+                      <h2 className="ending-history-title">{historyEntry.title}</h2>
+                      <p className="ending-history-body">{historyEntry.body}</p>
+                    </article>
+                  )}
+                </div>
+              ) : (
+                <p className="empty-note">此世未曾留下多少痕迹，像一场安静的春梦。</p>
+              ),
+            },
+          ]}
+        />
 
         <section className="ending-actions" aria-label="后续操作">
           <button type="button" className="btn btn-primary btn-lg" onClick={openCreation} disabled={busy} data-testid="ending-new-life">
@@ -111,7 +127,6 @@ export function EndingScreen() {
             返回标题
           </button>
         </section>
-        <p className="ending-footnote">此世已终，无法在本世回退。你可以读取旧档改变未竟之局，或另起新篇。</p>
       </main>
     </div>
   );

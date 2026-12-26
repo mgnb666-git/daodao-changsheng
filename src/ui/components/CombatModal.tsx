@@ -54,7 +54,7 @@ export function CombatModal() {
         </div>
 
         <div className="p2-combat-log" data-testid="p2-combat-log" aria-live="polite">
-          {combat.log.slice(-6).map((line, index) => (
+          {combat.log.slice(-3).map((line, index) => (
             <p key={`${combat.turn}-${index}`}>{line}</p>
           ))}
         </div>

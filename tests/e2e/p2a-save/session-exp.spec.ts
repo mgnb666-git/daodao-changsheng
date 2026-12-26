@@ -69,7 +69,9 @@ test.describe('S7 experiment mode player loop (VITE_P2A_SAVE_EXPERIMENT=1)', () 
     await expect(page.locator('.saves-page')).toBeVisible();
     await expect(page.getByTestId('save-manual_1')).toBeVisible({ timeout: 10000 });
     await page.getByTestId('quick-save').click();
+    await page.getByTestId('screen-tab-quick').click();
     await expect(page.getByTestId('overwrite-quick_1')).toBeVisible({ timeout: 10000 });
+    await page.getByTestId('screen-tab-manual').click();
     await page.getByTestId('save-manual_1').click();
     await expect(page.getByTestId('load-manual_1')).toBeVisible({ timeout: 10000 });
 

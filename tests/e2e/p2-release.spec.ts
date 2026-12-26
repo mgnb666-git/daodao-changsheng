@@ -40,13 +40,16 @@ test.describe('P2A public playtest release', () => {
     await page.screenshot({ path: 'screenshots/p2-release-title-390.png' });
     await createCharacter(page, { name: '问路人' });
     await goHash(page, '#/help');
+    await expect(page.locator('.help-page')).toContainText('P2A 世界一角 · 可玩切片怎么玩');
+    await page.getByTestId('screen-tab-system').click();
     await expect(page.locator('.help-version')).toContainText('P2A · 世界一角 · 可玩切片');
     await expect(page.locator('.help-version')).toContainText('v0.2.0');
     await expect(page.locator('.help-version')).toContainText('p2a-1.0.0');
-    await expect(page.locator('.help-page')).toContainText('P2A 世界一角 · 可玩切片怎么玩');
     await goHash(page, '#/more');
+    await page.getByTestId('more-about').click();
     await expect(page.locator('.more-about')).toContainText('P2A');
     await expect(page.locator('.more-about')).toContainText('v0.2.0');
+    await page.keyboard.press('Escape');
     await goHash(page, '#/home');
     await expect(page.locator('.sidebar-version')).toBeAttached();
     await expect(page.locator('.sidebar-version')).toHaveText('P2A · 世界一角 · 可玩切片');

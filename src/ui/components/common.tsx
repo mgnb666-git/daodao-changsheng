@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 
 export type IconName =
@@ -455,6 +455,127 @@ export function PageHead({
         {lead && <p className="page-lead">{lead}</p>}
       </div>
       {actions && <div className="page-head-actions">{actions}</div>}
+    </div>
+  );
+}
+
+export interface ScreenTabItem {
+  id: string;
+  label: string;
+  badge?: string | number;
+  content: ReactNode;
+}
+
+/**
+ * One-screen section switcher. Inactive sections are unmounted so long pages do
+ * not exist as a tall document underneath the visible screen.
+ */
+export function ScreenTabs({
+  items,
+  initialId,
+  activeId,
+  onActiveChange,
+  ariaLabel = '页面分区',
+  className = '',
+}: {
+  items: ScreenTabItem[];
+  initialId?: string;
+  activeId?: string;
+  onActiveChange?: (id: string) => void;
+  ariaLabel?: string;
+  className?: string;
+}) {
+  const uid = useId().replace(/:/g, '');
+  const first = items.find((item) => item.id === initialId) ?? items[0];
+  const [innerActive, setInnerActive] = useState(first?.id ?? '');
+  const active = activeId ?? innerActive;
+  const current = items.find((item) => item.id === active) ?? items[0];
+  const select = (id: string) => {
+    if (activeId === undefined) setInnerActive(id);
+    onActiveChange?.(id);
+  };
+  return (
+    <div className={`screen-tabs ${className}`}>
+      <div className="screen-tabbar" role="tablist" aria-label={ariaLabel}>
+        {items.map((item) => {
+          const selected = item.id === current?.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              id={`${uid}-tab-${item.id}`}
+              aria-selected={selected}
+              aria-controls={`${uid}-panel-${item.id}`}
+              tabIndex={selected ? 0 : -1}
+              className={`screen-tab ${selected ? 'is-active' : ''}`}
+              onClick={() => select(item.id)}
+              data-testid={`screen-tab-${item.id}`}
+            >
+              <span>{item.label}</span>
+              {item.badge !== undefined && item.badge !== '' && (
+                <em className="screen-tab-badge">{item.badge}</em>
+              )}
+            </button>
+          );
+        })}
+      </div>
+      {current && (
+        <div
+          className="screen-tab-panel"
+          role="tabpanel"
+          id={`${uid}-panel-${current.id}`}
+          aria-labelledby={`${uid}-tab-${current.id}`}
+        >
+          {current.content}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Tap-only pager. Every page must fit the viewport; the pager never scrolls. */
+export function Pager({
+  page,
+  total,
+  onChange,
+  label = '分页',
+  testId,
+}: {
+  page: number;
+  total: number;
+  onChange: (next: number) => void;
+  label?: string;
+  testId?: string;
+}) {
+  if (total <= 1) return null;
+  return (
+    <div className="screen-pager" role="group" aria-label={label} data-testid={testId}>
+      <button
+        type="button"
+        className="screen-pager-btn"
+        onClick={() => onChange(page - 1)}
+        disabled={page <= 0}
+        aria-label={`${label}：上一页`}
+        data-testid={testId ? `${testId}-prev` : undefined}
+      >
+        <Icon name="arrowLeft" size={16} />
+        <span>上一页</span>
+      </button>
+      <span className="screen-pager-label" aria-live="polite">
+        {page + 1} / {total}
+      </span>
+      <button
+        type="button"
+        className="screen-pager-btn"
+        onClick={() => onChange(page + 1)}
+        disabled={page >= total - 1}
+        aria-label={`${label}：下一页`}
+        data-testid={testId ? `${testId}-next` : undefined}
+      >
+        <span>下一页</span>
+        <Icon name="arrowRight" size={16} />
+      </button>
     </div>
   );
 }

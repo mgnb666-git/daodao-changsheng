@@ -1,0 +1,947 @@
+/* =====================================================================
+   P2A 「江湖 · 众生」 / 「天下 · 天下纪事」 one-screen decks.
+
+   Everything is scoped under the two page roots. These page modules may be
+   evaluated before one-screen.css in the Vite graph, so overrides of shared
+   classes deliberately carry the extra `.p2-…-page` specificity.
+   ===================================================================== */
+
+.page.p2-npc-page,
+.page.p2-worldlog-page {
+  gap: 6px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Shared compact header for these two sub-screens (buttons stay 44px tall). */
+.p2-npc-page .page-head,
+.p2-worldlog-page .page-head {
+  min-height: 44px;
+  gap: 6px;
+  padding: 0 2px;
+}
+.p2-npc-page .page-head-actions,
+.p2-worldlog-page .page-head-actions {
+  gap: 4px;
+}
+.p2-npc-page .page-head-actions .btn,
+.p2-worldlog-page .page-head-actions .btn {
+  min-height: 44px;
+  padding: 0 10px;
+  gap: 4px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+.p2-npc-page .page-title,
+.p2-worldlog-page .page-title {
+  font-size: clamp(19px, 4.9vw, 22px);
+}
+
+/* =====================================================================
+   NPC roster deck
+   ===================================================================== */
+.p2-npc-deck {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: hidden;
+}
+
+.p2-npc-context {
+  flex: 0 0 auto;
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 15px;
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  line-height: 1.3;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.p2-npc-context > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.p2-npc-context > span:last-child {
+  flex: 0 0 auto;
+}
+.p2-npc-context strong {
+  color: var(--gold-pale);
+  font-weight: 600;
+}
+
+/* Seven region tabs: all visible at 360px (≈46px wide / 44px tall each). */
+.p2-npc-regions {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  min-height: 44px;
+}
+.p2-npc-page .p2-npc-region {
+  position: relative;
+  flex: 0 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 2px;
+  gap: 2px;
+  border-radius: 10px;
+  font-size: 11.5px;
+}
+.p2-npc-region-count {
+  font-style: normal;
+  font-family: var(--font-ui);
+  font-size: 9px;
+  line-height: 1;
+  color: var(--gold);
+  opacity: 0.85;
+}
+.p2-npc-region.is-current:not(.is-active) {
+  border-color: rgba(114, 165, 143, 0.44);
+  color: var(--jade-bright);
+}
+.p2-npc-region.is-current:not(.is-active) .p2-npc-region-count {
+  color: var(--jade-bright);
+}
+.p2-npc-region-now {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--jade-bright);
+  box-shadow: 0 0 4px rgba(168, 211, 191, 0.7);
+}
+
+/* One NPC per page: the whole card is the tap target. */
+.p2-npc-roster {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}
+.p2-npc-page .p2-npc-entry {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  padding: 11px 13px;
+  text-align: left;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: normal;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.2s var(--ease), transform 0.16s var(--ease);
+}
+.p2-npc-page .p2-npc-entry:hover {
+  border-color: var(--line-strong);
+}
+.p2-npc-page .p2-npc-entry:active {
+  transform: translateY(1px);
+}
+.p2-npc-page .p2-npc-entry--dead {
+  opacity: 0.78;
+}
+
+.p2-npc-entry-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+.p2-npc-entry-top .p2-kicker {
+  min-width: 0;
+  font-size: 10.5px;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.p2-npc-entry-top .p2-tags {
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+.p2-npc-entry-top .p2-tag {
+  font-size: 10.5px;
+  line-height: 1.5;
+  padding: 1px 7px;
+}
+.p2-npc-entry-name {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  min-width: 0;
+}
+.p2-npc-entry-name-main {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1.12;
+  letter-spacing: 0.04em;
+  color: var(--gold-pale);
+}
+.p2-npc-entry-name small {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--text-muted);
+}
+.p2-npc-entry-where {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 8px;
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: var(--text-muted);
+}
+.p2-npc-chip {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 1px 7px;
+  border: 1px solid var(--line-soft);
+  border-radius: 999px;
+  background: rgba(238, 230, 215, 0.04);
+  color: var(--text-muted);
+  font-size: 9.5px;
+  line-height: 1.5;
+}
+.p2-npc-chip.is-near {
+  color: var(--jade-bright);
+  border-color: rgba(114, 165, 143, 0.42);
+  background: var(--jade-wash);
+}
+.p2-npc-entry-activity,
+.p2-npc-entry-goal {
+  display: block;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text);
+}
+.p2-npc-entry-activity strong,
+.p2-npc-entry-goal strong {
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--gold);
+}
+.p2-npc-entry-desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  margin-top: 2px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+.p2-npc-entry-cta {
+  margin-top: auto;
+  padding-top: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  border-top: 1px dashed var(--line-soft);
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  line-height: 1.3;
+  color: var(--gold-bright);
+}
+
+/* =====================================================================
+   NPC detail (same page, three ScreenTabs panes)
+   ===================================================================== */
+.p2-npc-detail {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: hidden;
+}
+.p2-npc-id {
+  flex: 0 0 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 0 3px;
+}
+.p2-npc-id-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+.p2-npc-id-line .p2-kicker {
+  min-width: 0;
+  font-size: 10.5px;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.p2-npc-id-line .p2-tags {
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+.p2-npc-id-line .p2-tag {
+  font-size: 10.5px;
+  line-height: 1.5;
+  padding: 1px 7px;
+}
+.p2-npc-id-meta {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.p2-npc-id .p2-npc-activity {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--text);
+}
+.p2-npc-id .p2-npc-activity strong {
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.p2-npc-detail .screen-tabs {
+  gap: 6px;
+}
+.p2-npc-detail .screen-tabbar {
+  min-height: 44px;
+  gap: 4px;
+}
+.p2-npc-detail .screen-tab {
+  min-height: 44px;
+  font-size: 12.5px;
+}
+.p2-npc-detail .screen-tab-panel {
+  gap: 0;
+}
+.p2-npc-detail .screen-tab-panel > * {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.p2-npc-pane {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow: hidden;
+}
+.p2-npc-pane > * {
+  flex: 0 0 auto;
+}
+.p2-npc-pane .p2-hint {
+  font-size: 11px;
+  line-height: 1.45;
+}
+.p2-npc-pane .p2-hint strong {
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--gold);
+}
+.p2-npc-pane .p2-warn {
+  font-size: 11px;
+  line-height: 1.45;
+}
+.p2-npc-pane .p2-muted {
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+/* Out-of-region notice + travel shortcut. */
+.p2-npc-away {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 8px;
+  border: 1px solid rgba(212, 178, 116, 0.3);
+  border-radius: 11px;
+  background: rgba(212, 178, 116, 0.06);
+}
+.p2-npc-away .p2-hint {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.p2-npc-away .btn {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 9px;
+  font-size: 11.5px;
+}
+
+/* 2×2 action grid; the disciple button spans the full row. */
+.p2-npc-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  align-content: start;
+}
+.p2-npc-page .p2-npc-actions .btn {
+  min-height: 44px;
+  height: auto;
+  padding: 4px 6px;
+  font-size: 11.5px;
+  line-height: 1.25;
+  white-space: normal;
+}
+.p2-npc-actions .p2-npc-disciple {
+  grid-column: 1 / -1;
+}
+
+/* Profile pane */
+.p2-npc-page .p2-npc-pane--profile .p2-npc-desc {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text-soft);
+}
+.p2-npc-facts {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.p2-npc-facts > div {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.p2-npc-facts dt {
+  flex: 0 0 50px;
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--gold);
+}
+.p2-npc-facts dd {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text);
+}
+.p2-npc-page .p2-npc-pane--profile .p2-npc-activity {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text);
+}
+.p2-npc-page .p2-npc-pane--profile .p2-npc-activity strong {
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+/* Bond pane: meters, counterpart view, bonds, paged memories. */
+.p2-npc-pane--bond {
+  gap: 4px;
+}
+.p2-npc-page .p2-npc-pane--bond .p2-relation-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 14px;
+  padding-top: 0;
+}
+.p2-npc-pane--bond .p2-meter {
+  font-size: 10.5px;
+}
+.p2-npc-memory {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-height: 0;
+}
+.p2-npc-memory-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: var(--font-ui);
+  font-size: 10px;
+  line-height: 1.3;
+  color: var(--text-muted);
+}
+.p2-npc-memory-head span:first-child {
+  color: var(--gold);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+}
+.p2-npc-page .p2-npc-pane--bond .p2-memories {
+  gap: 3px;
+}
+.p2-npc-page .p2-npc-pane--bond .p2-memories li {
+  font-size: 11px;
+  line-height: 1.4;
+  padding-left: 8px;
+}
+
+/* =====================================================================
+   WorldLog list deck: controlled top tabs + three one-screen panes
+   ===================================================================== */
+.p2-worldlog-page .screen-tab {
+  min-height: 44px;
+  font-size: 12.5px;
+}
+.p2-log-tabbar {
+  flex: 0 0 auto;
+}
+.p2-log-panel {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.p2-log-pane {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow: hidden;
+}
+.p2-log-pane > * {
+  flex: 0 0 auto;
+}
+.p2-log-summary {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  line-height: 1.3;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.p2-log-summary > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.p2-log-summary > span:last-child {
+  flex: 0 0 auto;
+  color: var(--gold-dim);
+}
+.p2-log-empty {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+.p2-log-empty .p2-muted {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ---------- 天下事: one event per page ---------- */
+.p2-worldlog-page .p2-event-entry {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  padding: 11px 12px;
+  text-align: left;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: normal;
+  cursor: pointer;
+  overflow: hidden;
+  border-color: var(--line-strong);
+  transition: border-color 0.2s var(--ease);
+}
+.p2-worldlog-page .p2-event-entry:hover {
+  border-color: var(--gold);
+}
+.p2-event-entry-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+.p2-event-entry-top .p2-kicker {
+  min-width: 0;
+  font-size: 10.5px;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.p2-event-entry-top .p2-tag {
+  flex: 0 0 auto;
+  font-size: 10.5px;
+  line-height: 1.5;
+  padding: 1px 7px;
+}
+.p2-event-entry-title {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 23px;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  color: var(--gold-pale);
+}
+.p2-event-entry-summary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text-soft);
+}
+.p2-event-entry-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+.p2-event-entry-meta > span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+.p2-event-entry-cta {
+  margin-top: auto;
+  padding-top: 5px;
+  border-top: 1px dashed var(--line-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  line-height: 1.3;
+  color: var(--gold-bright);
+}
+
+/* ---------- Event detail (active or just-resolved) ---------- */
+.p2-event-detail {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.p2-worldlog-page .p2-event-detail-card {
+  flex: 0 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 11px 12px;
+  overflow: hidden;
+}
+.p2-event-detail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+.p2-event-detail-head .p2-kicker {
+  min-width: 0;
+  font-size: 10.5px;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.p2-event-detail-head .p2-tag {
+  flex: 0 0 auto;
+  font-size: 10.5px;
+  line-height: 1.5;
+  padding: 1px 7px;
+}
+.p2-event-detail-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 23px;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  color: var(--gold-pale);
+  overflow-wrap: anywhere;
+}
+.p2-event-summary {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+.p2-worldlog-page .p2-event-detail-card .p2-meta {
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+.p2-worldlog-page .p2-event-detail-card .p2-hint {
+  font-size: 11px;
+  line-height: 1.45;
+}
+.p2-worldlog-page .p2-event-detail .p2-event-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 1px;
+}
+.p2-worldlog-page .p2-event-choices .p2-event-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 1px;
+  width: 100%;
+  min-height: 44px;
+  height: auto;
+  padding: 5px 10px;
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: left;
+  white-space: normal;
+}
+.p2-worldlog-page .p2-event-choices .p2-event-choice-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.p2-worldlog-page .p2-event-choices .p2-event-choice-desc {
+  display: block;
+  width: auto;
+  font-size: 10.5px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+.p2-worldlog-page .p2-event-detail-card .p2-event-result {
+  font-size: 12px;
+  line-height: 1.55;
+  padding: 7px 9px;
+}
+.p2-event-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.p2-event-detail-actions .btn {
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 12px;
+}
+
+/* ---------- 已过: one resolved event per page ---------- */
+.p2-worldlog-page .p2-event-past-card {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 11px 12px;
+  overflow: hidden;
+}
+.p2-event-past-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 21px;
+  line-height: 1.25;
+  color: var(--gold-pale);
+  overflow-wrap: anywhere;
+}
+.p2-worldlog-page .p2-event-past-card .p2-event-result {
+  font-size: 12px;
+  line-height: 1.55;
+  padding: 7px 9px;
+}
+.p2-worldlog-page .p2-event-past-card .p2-meta {
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+
+/* ---------- 纪事: 8 category filters in 2 rows × 4 (≥44px wide at 360) + paged entries ---------- */
+.p2-log-chronicle {
+  gap: 5px;
+}
+.p2-log-filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+}
+.p2-log-filter {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 1px;
+  border: 1px solid var(--line-soft);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--text-muted);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.p2-log-filter.is-active {
+  border-color: rgba(212, 178, 116, 0.55);
+  background: linear-gradient(180deg, rgba(212, 178, 116, 0.18), rgba(212, 178, 116, 0.06));
+  color: var(--gold-pale);
+  box-shadow: inset 0 -2px 0 var(--gold);
+}
+.p2-worldlog-page .p2-chronicle-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: 0;
+  border-top: 1px solid var(--line-soft);
+  overflow: hidden;
+}
+.p2-worldlog-page .p2-chronicle-item {
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1px 6px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--text-soft);
+}
+.p2-worldlog-page .p2-chronicle-day {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  line-height: 1.4;
+}
+.p2-worldlog-page .p2-chronicle-item .p2-tag {
+  font-size: 9px;
+  line-height: 1.5;
+  padding: 0 5px;
+}
+.p2-worldlog-page .p2-chronicle-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.p2-chronicle-empty {
+  padding: 8px 0;
+  font-size: 12px;
+}
+
+/* =====================================================================
+   Taller phones (390×844): breathing room, never extra pages.
+   ===================================================================== */
+@media (min-height: 760px) {
+  .p2-npc-page .p2-npc-entry {
+    gap: 7px;
+    padding: 14px 15px;
+  }
+  .p2-npc-entry-name-main {
+    font-size: 34px;
+  }
+  .p2-npc-entry-activity,
+  .p2-npc-entry-goal {
+    font-size: 13px;
+  }
+  .p2-npc-entry-desc {
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    font-size: 12.5px;
+  }
+  .p2-npc-entry-cta {
+    font-size: 12px;
+  }
+  .p2-npc-detail {
+    gap: 8px;
+  }
+  .p2-npc-pane {
+    gap: 7px;
+  }
+  .p2-worldlog-page .p2-event-entry {
+    padding: 14px 15px;
+    gap: 7px;
+  }
+  .p2-event-entry-title {
+    font-size: 26px;
+  }
+  .p2-event-entry-summary {
+    font-size: 12.5px;
+    -webkit-line-clamp: 5;
+    line-clamp: 5;
+  }
+  .p2-worldlog-page .p2-event-detail-card {
+    padding: 14px 15px;
+    gap: 7px;
+  }
+  .p2-event-detail-title {
+    font-size: 26px;
+  }
+  .p2-event-summary {
+    font-size: 13px;
+    line-height: 1.65;
+  }
+  .p2-worldlog-page .p2-event-choices .p2-event-choice {
+    padding: 7px 11px;
+  }
+  .p2-worldlog-page .p2-chronicle-item {
+    padding: 8px 0;
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+  .p2-worldlog-page .p2-event-past-card {
+    padding: 14px 15px;
+    gap: 7px;
+  }
+}

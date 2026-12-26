@@ -1,0 +1,1220 @@
+/* =====================================================================
+   P2A creation wizard — one screen, one view
+   Imported only by CreateCharacterPage. Every selector is scoped to
+   .creation-screen so the rest of the app (and its one-screen.css rules)
+   is left untouched.
+
+   Structure:
+     .creation-screen (fixed 100dvh, flex column, no scroll)
+       .creation-top    brand row + 4-step rail
+       .creation-main   compact .page-head + optional notice + tab deck
+       .creation-footer fixed action bar (never overlaps content)
+   ===================================================================== */
+
+/* Doubled class keeps this rule ahead of the older pages.css .creation-screen
+   rule even when the production CSS bundle reorders imports. */
+.creation-screen.creation-screen {
+  height: 100dvh;
+  max-height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Compact header: brand row + 4-step rail ---------- */
+.creation-screen .creation-top {
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 30;
+}
+.creation-screen .creation-top-inner {
+  min-height: 44px;
+  padding: 0 10px;
+  gap: 8px;
+  align-items: center;
+}
+.creation-screen .creation-brand {
+  gap: 6px;
+  min-width: 0;
+}
+.creation-screen .creation-brand .seal {
+  width: 27px;
+  height: 27px;
+  font-size: 17px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.creation-screen .creation-brand .kicker {
+  display: none;
+}
+.creation-screen .creation-brand-title {
+  font-size: 17px;
+  line-height: 1.15;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.creation-screen .creation-top .btn {
+  min-height: 44px;
+  padding: 0 8px;
+  font-size: 11.5px;
+  gap: 3px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.creation-screen .creation-top .btn .icon {
+  width: 14px;
+  height: 14px;
+}
+.creation-screen .step-nav {
+  min-height: 28px;
+  justify-content: space-between;
+  gap: 2px;
+  padding: 0 10px 3px;
+  overflow: hidden;
+}
+.creation-screen .step-item {
+  flex: 1 1 0;
+  min-width: 0;
+  justify-content: center;
+  min-height: 28px;
+  padding: 0 2px;
+  margin: 0;
+  gap: 4px;
+  font-size: 11px;
+  line-height: 1.1;
+}
+.creation-screen .step-item:not(:last-child)::after {
+  display: none;
+}
+.creation-screen .step-index {
+  width: 19px;
+  height: 19px;
+  font-size: 9.5px;
+  flex-shrink: 0;
+}
+.creation-screen .step-index .icon {
+  width: 11px;
+  height: 11px;
+}
+
+/* ---------- Main column ---------- */
+.creation-screen .creation-main {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  padding: 5px 10px;
+  gap: 5px;
+}
+.creation-screen .creation-main .page-head {
+  flex: 0 0 auto;
+  min-height: 22px;
+  padding: 0 2px;
+  gap: 6px;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+.creation-screen .creation-main .page-head-text {
+  gap: 1px 7px;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+.creation-screen .creation-main .eyebrow {
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+}
+.creation-screen .creation-main .page-title {
+  font-size: 18px;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+}
+.creation-screen .creation-main .page-lead {
+  display: none;
+}
+
+.creation-screen .creation-notice {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 9px;
+  border: 1px solid rgba(224, 122, 101, 0.3);
+  background: rgba(224, 122, 101, 0.08);
+  color: #f1c3b6;
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  line-height: 1.35;
+}
+.creation-screen .creation-notice .icon {
+  flex-shrink: 0;
+  color: #e0a695;
+}
+
+/* ---------- Tab deck (reuses .screen-tabs / .screen-tab visuals) ---------- */
+.creation-screen .screen-tabs {
+  gap: 5px;
+  min-height: 0;
+}
+.creation-screen .screen-tabbar {
+  gap: 4px;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+.creation-screen .screen-tab {
+  min-height: 44px;
+  padding: 0 5px;
+  gap: 4px;
+  font-size: 12px;
+  border-radius: 10px;
+}
+.creation-screen .screen-tab-badge {
+  font-size: 9.5px;
+}
+.creation-screen .screen-tab-panel {
+  gap: 5px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* A view = one screen of content. It stretches to fill spare room so the
+   card never leaves awkward dead space below it on tall phones. */
+.creation-screen .cs-view {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow: hidden;
+}
+.creation-screen .cs-card {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 10px;
+  overflow: hidden;
+}
+.creation-screen .cs-view > .card + .card,
+.creation-screen .cs-view .card + .card {
+  margin-top: 0;
+}
+.creation-screen .cs-card .section-title {
+  font-size: 16px;
+  line-height: 1.2;
+  gap: 6px;
+}
+.creation-screen .cs-card .section-mark {
+  width: 4px;
+  height: 14px;
+}
+.creation-screen .section-count {
+  font-size: 10px;
+  margin-left: 2px;
+}
+.creation-screen .cs-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+.creation-screen .cs-head-note {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.creation-screen .cs-head-btn {
+  min-height: 44px;
+  padding: 0 8px;
+  font-size: 11px;
+  gap: 3px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.creation-screen .cs-head-btn .icon {
+  flex-shrink: 0;
+}
+
+/* Typography */
+.creation-screen .field-label {
+  font-size: 11.5px;
+  line-height: 1.3;
+  margin-bottom: 3px;
+}
+.creation-screen .field-hint {
+  font-size: 10.5px;
+  line-height: 1.45;
+  margin-top: 3px;
+}
+.creation-screen .field-error {
+  font-size: 11px;
+  line-height: 1.4;
+  margin-top: 4px;
+  color: #f0b3a3;
+}
+.creation-screen .cs-lead {
+  color: var(--text-muted);
+  flex: 0 0 auto;
+}
+.creation-screen .chip-row {
+  gap: 6px;
+}
+.creation-screen .pick-chip {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 5px 14px;
+  font-size: 12.5px;
+}
+
+/* ---------- Step 1 · name ---------- */
+.creation-screen .cs-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  margin: 0;
+  flex: 0 0 auto;
+}
+.creation-screen .cs-fieldset {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+.creation-screen .cs-fieldset > legend {
+  padding: 0;
+  margin-bottom: 3px;
+  float: none;
+  width: 100%;
+}
+.creation-screen .text-input {
+  min-height: 44px;
+  padding: 6px 10px;
+  font-size: 14px;
+  border-radius: 10px;
+}
+.creation-screen .name-row {
+  gap: 6px;
+  align-items: stretch;
+}
+.creation-screen .cs-name-random {
+  min-height: 44px;
+  padding: 0 9px;
+  font-size: 11.5px;
+  gap: 3px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.creation-screen .age-row {
+  gap: 5px;
+  flex-wrap: nowrap;
+}
+.creation-screen .age-row .icon-btn {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+.creation-screen .age-input {
+  width: 62px;
+  min-height: 44px;
+  padding: 4px 6px;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+.creation-screen .cs-age-range {
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  color: var(--text-faint);
+  margin-left: 3px;
+  white-space: nowrap;
+}
+
+/* ---------- Shared compact choice grids ---------- */
+.creation-screen .cs-grid {
+  display: grid;
+  gap: 5px;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+.creation-screen .cs-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.creation-screen .cs-grid--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.creation-screen .cs-grid--5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.creation-screen .cs-choice {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 3px 4px;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.042), rgba(255, 255, 255, 0.012));
+  color: var(--text-soft);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease), color 0.2s var(--ease);
+}
+.creation-screen .cs-choice > span {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.creation-screen .cs-choice:hover:not(:disabled) {
+  border-color: var(--line);
+  color: var(--gold-bright);
+}
+.creation-screen .cs-choice.is-active {
+  border-color: var(--gold);
+  background: linear-gradient(160deg, rgba(212, 178, 116, 0.2), rgba(212, 178, 116, 0.055));
+  color: var(--gold-pale);
+  box-shadow: inset 0 0 0 1px rgba(212, 178, 116, 0.16);
+}
+.creation-screen .cs-choice:disabled {
+  opacity: 0.34;
+}
+.creation-screen .cs-choice-sub {
+  font-size: 9.5px;
+  line-height: 1.15;
+  color: var(--gold);
+  font-weight: 400;
+}
+.creation-screen .cs-choice.is-active .cs-choice-sub {
+  color: var(--gold-bright);
+}
+.creation-screen .cs-choice--trait {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.creation-screen .cs-choice--origin {
+  font-size: 12px;
+}
+.creation-screen .cs-grid--physiques .cs-choice {
+  font-size: 12px;
+  padding: 3px 2px;
+}
+
+/* Detail call-outs (selected item, origin facts, fate details) */
+.creation-screen .cs-detail {
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.022);
+  padding: 5px 8px;
+  min-width: 0;
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+  flex: 0 0 auto;
+}
+.creation-screen .cs-detail p + p {
+  margin-top: 2px;
+}
+.creation-screen .cs-detail strong {
+  color: var(--gold-pale);
+  font-weight: 600;
+}
+.creation-screen .cs-detail-name {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 3px 8px;
+  flex-wrap: wrap;
+}
+.creation-screen .cs-detail-name strong {
+  font-size: 12.5px;
+  color: var(--gold-pale);
+}
+.creation-screen .cs-detail-name > span {
+  font-size: 9.5px;
+  color: var(--gold);
+  white-space: nowrap;
+}
+.creation-screen .cs-detail--pin {
+  margin-top: auto;
+}
+
+/* ---------- Step 1 · traits ---------- */
+.creation-screen .trait-picked {
+  margin-top: 0;
+  gap: 4px;
+}
+.creation-screen .cs-trait-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 5px 8px;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.022);
+  flex: 0 0 auto;
+  min-height: 0;
+}
+.creation-screen .cs-trait-detail > .field-hint {
+  margin-top: 0;
+}
+.creation-screen .trait-picked-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--font-ui);
+  font-size: 10px;
+  line-height: 1.4;
+}
+.creation-screen .trait-picked-item + .trait-picked-item {
+  border-top: 1px dotted var(--line-soft);
+  padding-top: 4px;
+}
+.creation-screen .trait-picked-item strong {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  line-height: 1.2;
+  color: var(--gold-pale);
+}
+.creation-screen .trait-picked-item span {
+  color: var(--text-muted);
+}
+.creation-screen .cs-trait-notice {
+  margin-top: 0;
+}
+.creation-screen .cs-trait-hint {
+  margin-top: 0;
+  color: var(--gold);
+}
+
+/* ---------- Step 2 · origin / birthplace / story ---------- */
+.creation-screen .cs-origin-detail > p {
+  line-height: 1.4;
+}
+.creation-screen .birthplace-list {
+  margin-top: 0;
+  gap: 5px;
+}
+.creation-screen .birthplace-btn {
+  padding: 5px 8px;
+  gap: 2px;
+  border-radius: 10px;
+  min-height: 44px;
+}
+.creation-screen .birthplace-main {
+  gap: 2px 8px;
+}
+.creation-screen .birthplace-name {
+  font-size: 14px;
+  line-height: 1.25;
+}
+.creation-screen .birthplace-qi {
+  font-size: 9.5px;
+}
+.creation-screen .birthplace-desc {
+  font-size: 10px;
+  line-height: 1.4;
+}
+.creation-screen .cs-origin-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.creation-screen .cs-detail-kicker {
+  font-family: var(--font-ui);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  margin-bottom: 1px;
+}
+.creation-screen .cs-fact-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.creation-screen .cs-fact-line > span {
+  color: var(--text-faint);
+  flex-shrink: 0;
+}
+.creation-screen .cs-fact-line > strong {
+  color: var(--text-soft);
+  font-weight: 500;
+  font-size: 10.5px;
+  text-align: right;
+}
+
+/* Story detail views (origin background / destiny background) */
+.creation-screen .cs-story-card {
+  gap: 5px;
+}
+.creation-screen .cs-story-name {
+  font-family: var(--font-display);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--gold);
+  flex: 0 0 auto;
+}
+.creation-screen .cs-story-text {
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: var(--text-soft);
+  flex: 0 0 auto;
+}
+.creation-screen .cs-note {
+  margin-top: 0;
+  font-size: 10px;
+  line-height: 1.45;
+  gap: 5px;
+  flex: 0 0 auto;
+}
+.creation-screen .cs-note .icon {
+  margin-top: 2px;
+  flex-shrink: 0;
+  color: var(--gold);
+}
+
+/* ---------- Step 3 · fate ---------- */
+.creation-screen .fate-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 0;
+}
+.creation-screen .fate-card {
+  padding: 5px 6px;
+  gap: 1px;
+  border-radius: 11px;
+  min-height: 0;
+  overflow: hidden;
+}
+.creation-screen .fate-card:hover {
+  transform: none;
+}
+.creation-screen .fate-card-head {
+  line-height: 1;
+}
+.creation-screen .fate-card-name {
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+}
+.creation-screen .fate-card-check {
+  width: 17px;
+  height: 17px;
+}
+.creation-screen .fate-card-check .icon {
+  width: 11px;
+  height: 11px;
+}
+.creation-screen .fate-card-root {
+  font-size: 15px;
+  line-height: 1.2;
+  gap: 3px;
+}
+.creation-screen .fate-card-quality {
+  font-size: 8.5px;
+  line-height: 1.45;
+  padding: 0 5px;
+  align-self: flex-start;
+  margin-top: 1px;
+}
+.creation-screen .fate-card-line {
+  font-size: 9.5px;
+  line-height: 1.35;
+  color: var(--text-soft);
+}
+.creation-screen .cs-fate-detail {
+  font-size: 10px;
+  line-height: 1.4;
+  gap: 0;
+}
+.creation-screen .cs-fate-detail .cs-detail-name strong {
+  font-size: 12px;
+}
+.creation-screen .cs-fate-note {
+  color: var(--gold);
+}
+
+/* Free fate: two paged views, both fit on one screen */
+.creation-screen .cs-free-view {
+  justify-content: flex-start;
+}
+.creation-screen .cs-free-view > .screen-pager {
+  flex: 0 0 auto;
+  min-height: 44px;
+}
+.creation-screen .cs-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 0 0 auto;
+}
+.creation-screen .cs-subheading {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.03em;
+  color: var(--gold-pale);
+  margin: 0 0 3px;
+}
+.creation-screen .cs-root-tradeoff {
+  margin-top: 4px;
+  color: var(--text-soft);
+}
+.creation-screen .cs-elements-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+.creation-screen .cs-elements-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.creation-screen .cs-elements {
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  color: var(--gold-pale);
+  padding: 0;
+}
+.creation-screen .cs-reroll {
+  min-height: 44px;
+  padding: 0 8px;
+  font-size: 11px;
+  gap: 3px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.creation-screen .cs-quality-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+.creation-screen .cs-quality {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  min-width: 0;
+  min-height: 44px;
+  padding: 2px;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.042), rgba(255, 255, 255, 0.012));
+  color: var(--text-soft);
+  font-family: var(--font-ui);
+  line-height: 1.15;
+  text-align: center;
+}
+.creation-screen .cs-quality-name {
+  font-size: 11.5px;
+}
+.creation-screen .cs-quality-mult {
+  font-size: 8.5px;
+  color: var(--text-muted);
+}
+.creation-screen .cs-quality.is-active {
+  border-color: var(--gold);
+  background: linear-gradient(160deg, rgba(212, 178, 116, 0.2), rgba(212, 178, 116, 0.055));
+  color: var(--gold-pale);
+}
+.creation-screen .cs-quality.is-active .cs-quality-mult {
+  color: var(--gold);
+}
+.creation-screen .cs-quality:disabled {
+  opacity: 0.32;
+}
+.creation-screen .cs-physique-desc {
+  margin-top: 4px;
+  color: var(--text-soft);
+}
+.creation-screen .cs-route-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 4px 7px;
+  border-radius: 9px;
+  border: 1px solid var(--line-soft);
+  background: rgba(212, 178, 116, 0.05);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  line-height: 1.4;
+  color: var(--text-muted);
+  flex: 0 0 auto;
+}
+.creation-screen .cs-route-note .icon {
+  color: var(--gold);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ---------- Step 4 · allocation ---------- */
+.creation-screen .cs-alloc-card {
+  gap: 4px;
+}
+.creation-screen .cs-alloc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+.creation-screen .alloc-summary {
+  margin: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  gap: 1px 8px;
+  font-family: var(--font-ui);
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.creation-screen .alloc-summary strong {
+  font-size: 12px;
+}
+.creation-screen .cs-restore {
+  min-height: 44px;
+  padding: 0 7px;
+  font-size: 10.5px;
+  gap: 3px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.creation-screen .alloc-list {
+  margin-top: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+}
+.creation-screen .alloc-row {
+  min-height: 44px;
+  padding: 0;
+  gap: 6px;
+}
+.creation-screen .alloc-label {
+  flex: 1 1 auto;
+  gap: 0;
+  min-width: 0;
+  justify-content: center;
+}
+.creation-screen .alloc-name {
+  font-size: 15px;
+  line-height: 1.2;
+}
+.creation-screen .alloc-mod {
+  font-size: 9.5px;
+  line-height: 1.25;
+}
+.creation-screen .alloc-controls {
+  gap: 3px;
+}
+.creation-screen .alloc-btn {
+  width: 44px;
+  height: 44px;
+}
+.creation-screen .alloc-value {
+  min-width: 20px;
+  font-size: 15px;
+}
+.creation-screen .cs-alloc-hint {
+  margin-top: 0;
+  font-size: 9.5px;
+  line-height: 1.35;
+}
+
+/* ---------- Step 4 · preview ---------- */
+.creation-screen .cs-preview-card {
+  gap: 4px;
+}
+.creation-screen .cs-preview-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+.creation-screen .cs-confirm-identity {
+  margin-bottom: 0;
+  gap: 7px;
+  align-items: center;
+  flex: 0 0 auto;
+}
+.creation-screen .cs-confirm-identity .seal {
+  width: 32px;
+  height: 32px;
+  font-size: 18px;
+  border-radius: 9px;
+  flex-shrink: 0;
+}
+.creation-screen .confirm-name {
+  font-size: 17px;
+  line-height: 1.15;
+}
+.creation-screen .confirm-sub {
+  font-size: 10px;
+  line-height: 1.35;
+  margin-top: 1px;
+}
+.creation-screen .cs-preview-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px 10px;
+}
+.creation-screen .preview-grid dt {
+  font-size: 9px;
+  line-height: 1.15;
+  margin-bottom: 0;
+  letter-spacing: 0.04em;
+}
+.creation-screen .preview-grid dd {
+  font-size: 10.5px;
+  line-height: 1.35;
+}
+.creation-screen .cs-preview-attrs {
+  margin-bottom: 0;
+  gap: 4px;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.creation-screen .preview-attr {
+  padding: 2px 1px;
+  gap: 0;
+  border-radius: 7px;
+}
+.creation-screen .preview-attr span {
+  font-size: 8.5px;
+  line-height: 1.2;
+}
+.creation-screen .preview-attr strong {
+  font-size: 14px;
+  line-height: 1.2;
+}
+.creation-screen .preview-items {
+  margin-top: 0;
+  padding-top: 3px;
+  gap: 4px;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  flex: 0 0 auto;
+}
+.creation-screen .preview-label {
+  font-size: 9px;
+}
+.creation-screen .cs-preview-chips {
+  gap: 3px;
+}
+.creation-screen .cs-preview-chips .chip {
+  padding: 1px 5px;
+  font-size: 9px;
+  line-height: 1.45;
+  gap: 2px;
+}
+.creation-screen .cs-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px 10px;
+  font-family: var(--font-ui);
+  font-size: 9.5px;
+  line-height: 1.35;
+  color: var(--text-muted);
+  flex: 0 0 auto;
+}
+.creation-screen .cs-facts strong {
+  color: var(--text-soft);
+  font-weight: 500;
+}
+.creation-screen .cs-preview-warn {
+  margin-top: 0;
+  font-size: 9.5px;
+  line-height: 1.35;
+  color: var(--text-faint);
+  flex: 0 0 auto;
+}
+.creation-screen .cs-verdict {
+  margin-top: 0;
+  padding: 4px 7px;
+  font-size: 10.5px;
+  line-height: 1.4;
+  gap: 5px;
+  border-radius: 8px;
+  flex: 0 0 auto;
+}
+.creation-screen .cs-verdict .icon {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+/* ---------- Footer (fixed, always reachable, never overlaps) ---------- */
+.creation-screen .creation-footer {
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 35;
+}
+.creation-screen .creation-footer-inner {
+  padding: 6px 10px;
+  gap: 6px;
+}
+.creation-screen .creation-footer-right {
+  gap: 6px;
+  min-width: 0;
+}
+.creation-screen .creation-footer .btn {
+  min-height: 44px;
+  padding: 0 11px;
+  font-size: 12.5px;
+  gap: 4px;
+  white-space: nowrap;
+}
+.creation-screen .creation-footer .btn-quiet {
+  padding: 0 9px;
+}
+.creation-screen .creation-footer .btn-lg {
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 13px;
+  border-radius: 11px;
+}
+.creation-screen .creation-footer .btn .icon {
+  flex-shrink: 0;
+}
+.creation-screen .creation-footer-hint {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  line-height: 1.2;
+  color: var(--gold);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ---------- Tall phones (390×844, 430×932): use the spare height ---------- */
+@media (max-width: 639px) and (min-height: 760px) {
+  .creation-screen .cs-card {
+    padding: 11px 12px;
+    gap: 7px;
+  }
+  .creation-screen .cs-choice {
+    min-height: 48px;
+    font-size: 13px;
+  }
+  .creation-screen .cs-choice--trait {
+    font-size: 16px;
+  }
+  .creation-screen .cs-grid {
+    gap: 7px;
+  }
+  .creation-screen .cs-name-view .cs-field {
+    flex: 1 1 auto;
+    justify-content: center;
+    gap: 5px;
+  }
+  .creation-screen .alloc-list {
+    flex: 1 1 auto;
+  }
+  .creation-screen .alloc-row {
+    flex: 1 1 auto;
+  }
+  .creation-screen .cs-elements-row,
+  .creation-screen .cs-route-note,
+  .creation-screen .cs-verdict {
+    margin-top: auto;
+  }
+  .creation-screen .cs-detail {
+    padding: 7px 9px;
+  }
+}
+
+/* ---------- Tablet / desktop: same fixed deck, a little more air ---------- */
+@media (min-width: 640px) {
+  .creation-screen .creation-top-inner {
+    padding: 4px 20px 0;
+    max-width: 1120px;
+  }
+  .creation-screen .creation-top .btn {
+    padding: 0 12px;
+    font-size: 12.5px;
+  }
+  .creation-screen .creation-brand .seal {
+    width: 30px;
+    height: 30px;
+    font-size: 19px;
+  }
+  .creation-screen .creation-brand-title {
+    font-size: 20px;
+  }
+  .creation-screen .step-nav {
+    padding: 0 20px 4px;
+    max-width: 1120px;
+  }
+  .creation-screen .step-item {
+    min-height: 30px;
+    font-size: 12px;
+    gap: 5px;
+  }
+  .creation-screen .step-index {
+    width: 21px;
+    height: 21px;
+    font-size: 10px;
+  }
+  .creation-screen .creation-main {
+    padding: 12px 20px 10px;
+    gap: 8px;
+  }
+  .creation-screen .creation-main .page-head,
+  .creation-screen .creation-notice,
+  .creation-screen .creation-deck {
+    width: 100%;
+    max-width: 840px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .creation-screen .creation-main .page-head {
+    min-height: 26px;
+  }
+  .creation-screen .creation-main .eyebrow {
+    font-size: 10.5px;
+  }
+  .creation-screen .creation-main .page-title {
+    font-size: 22px;
+  }
+  .creation-screen .creation-notice {
+    font-size: 11.5px;
+    padding: 4px 10px;
+  }
+  .creation-screen .cs-card {
+    padding: 12px 14px;
+    gap: 7px;
+  }
+  .creation-screen .cs-card .section-title {
+    font-size: 18px;
+  }
+  .creation-screen .field-label {
+    font-size: 12px;
+    margin-bottom: 4px;
+  }
+  .creation-screen .field-hint {
+    font-size: 11px;
+  }
+  .creation-screen .cs-head-note {
+    font-size: 10.5px;
+  }
+  .creation-screen .cs-choice {
+    font-size: 13px;
+  }
+  .creation-screen .cs-choice--trait {
+    font-size: 16px;
+  }
+  .creation-screen .cs-choice--origin {
+    font-size: 13px;
+  }
+  .creation-screen .cs-grid {
+    gap: 7px;
+  }
+  .creation-screen .cs-grid--appearance {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .creation-screen .cs-grid--origins {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .creation-screen .cs-grid--traits {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .creation-screen .cs-grid--physiques {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .creation-screen .cs-detail {
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+  .creation-screen .cs-detail-name strong {
+    font-size: 13.5px;
+  }
+  .creation-screen .cs-subheading {
+    font-size: 14px;
+  }
+  .creation-screen .cs-origin-summary {
+    gap: 2px;
+  }
+  .creation-screen .cs-fact-line > strong {
+    font-size: 11px;
+  }
+  .creation-screen .birthplace-name {
+    font-size: 16px;
+  }
+  .creation-screen .birthplace-desc {
+    font-size: 11px;
+  }
+  .creation-screen .cs-story-text {
+    font-size: 12.5px;
+    line-height: 1.7;
+  }
+  .creation-screen .fate-card {
+    padding: 7px 8px;
+  }
+  .creation-screen .fate-card-root {
+    font-size: 18px;
+  }
+  .creation-screen .fate-card-line {
+    font-size: 10.5px;
+  }
+  .creation-screen .cs-fate-detail {
+    font-size: 11px;
+  }
+  .creation-screen .cs-preview-grid {
+    gap: 5px 18px;
+  }
+  .creation-screen .preview-grid dd {
+    font-size: 11.5px;
+  }
+  .creation-screen .preview-grid dt {
+    font-size: 9.5px;
+  }
+  .creation-screen .alloc-summary {
+    font-size: 11.5px;
+    gap: 1px 12px;
+  }
+  .creation-screen .alloc-name {
+    font-size: 17px;
+  }
+  .creation-screen .alloc-mod {
+    font-size: 10.5px;
+  }
+  .creation-screen .cs-alloc-hint {
+    font-size: 10.5px;
+  }
+  .creation-screen .cs-restore {
+    padding: 0 10px;
+    font-size: 11.5px;
+  }
+  .creation-screen .creation-footer-inner {
+    padding: 8px 20px;
+  }
+  .creation-screen .creation-footer .btn {
+    padding: 0 14px;
+    font-size: 13.5px;
+  }
+}

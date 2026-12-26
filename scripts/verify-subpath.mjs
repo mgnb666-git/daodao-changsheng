@@ -1,8 +1,8 @@
-// Verifies a production build served under /daodao-changsheng/ (GitHub Pages shape).
+// Verifies a production build served under /dadao-changsheng/ (GitHub Pages shape).
 import { chromium } from '@playwright/test';
 
 const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE || undefined;
-const base = process.env.BASE_URL || 'http://127.0.0.1:4174/daodao-changsheng/';
+const base = process.env.BASE_URL || 'http://127.0.0.1:4174/dadao-changsheng/';
 const browser = await chromium.launch({
   headless: true,
   ...(executablePath ? { executablePath } : {}),

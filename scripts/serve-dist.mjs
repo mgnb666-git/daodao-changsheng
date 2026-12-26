@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..', 'dist');
-const prefix = process.env.SERVE_PREFIX || '/daodao-changsheng';
+const prefix = process.env.SERVE_PREFIX || '/dadao-changsheng';
 const port = Number(process.env.PORT || 4174);
 const mime = {
   '.html': 'text/html; charset=utf-8',

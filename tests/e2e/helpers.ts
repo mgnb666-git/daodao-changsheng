@@ -70,6 +70,10 @@ export async function createCharacter(page: Page, options: CreateOptions = {}): 
   await page.getByTestId('new-game').first().click();
   await expect(page.getByTestId('name-input')).toBeVisible();
   await page.getByTestId('name-input').fill(options.name ?? '云长生');
+  // One-screen creation: name and traits live on separate tap tabs.
+  if (await page.getByTestId('screen-tab-traits').count()) {
+    await page.getByTestId('screen-tab-traits').click();
+  }
   for (const trait of options.traits ?? ['jin_shen', 'gu_ao']) {
     await page.getByTestId(`trait-${trait}`).click();
   }
@@ -83,6 +87,11 @@ export async function createCharacter(page: Page, options: CreateOptions = {}): 
   if (options.free) {
     await page.getByTestId('mode-free').click();
     await page.getByTestId(`free-root-${options.rootTypeId ?? 'heaven'}`).click();
+    const freePager = page.getByTestId('free-pager');
+    if (await freePager.count()) {
+      const next = freePager.getByRole('button', { name: /下一页/ });
+      if (await next.isEnabled()) await next.click();
+    }
     if ((options.rootTypeId ?? 'heaven') !== 'none') {
       await page.getByTestId(`free-quality-${options.qualityId ?? 'shang'}`).click();
     }
@@ -104,6 +113,39 @@ export async function goHash(page: Page, hash: string): Promise<void> {
     window.location.hash = target;
   }, hash);
   await page.waitForTimeout(350);
+}
+
+/** Assert a dialog fits the viewport and neither its body nor the page scrolls. */
+export async function expectDialogFits(page: Page, testId: string): Promise<void> {
+  await expect(page.getByTestId(testId)).toBeVisible();
+  await page.waitForTimeout(80);
+  const geo = await page.evaluate((id) => {
+    const panel = document.querySelector(`[data-testid="${id}"]`) as HTMLElement | null;
+    const body = panel?.querySelector('.modal-body') as HTMLElement | null;
+    const r = panel?.getBoundingClientRect();
+    return {
+      vw: window.innerWidth,
+      vh: window.innerHeight,
+      left: r?.left ?? 9999,
+      top: r?.top ?? 9999,
+      right: r?.right ?? -1,
+      bottom: r?.bottom ?? -1,
+      panelOverflow: panel ? getComputedStyle(panel).overflowY : '',
+      bodyOverflow: body ? getComputedStyle(body).overflowY : '',
+      panelScrollable: panel ? panel.scrollHeight > panel.clientHeight + 1 : true,
+      bodyScrollable: body ? body.scrollHeight > body.clientHeight + 1 : true,
+      docScroll: document.documentElement.scrollHeight,
+      bodyScroll: document.body.scrollHeight,
+    };
+  }, testId);
+  expect(geo.left, `${testId} left`).toBeGreaterThanOrEqual(-1);
+  expect(geo.top, `${testId} top`).toBeGreaterThanOrEqual(-1);
+  expect(geo.right, `${testId} right`).toBeLessThanOrEqual(geo.vw + 1);
+  expect(geo.bottom, `${testId} bottom`).toBeLessThanOrEqual(geo.vh + 1);
+  expect(geo.docScroll, `${testId} page scroll`).toBeLessThanOrEqual(geo.vh + 1);
+  expect(geo.bodyScroll, `${testId} body scroll`).toBeLessThanOrEqual(geo.vh + 1);
+  expect(geo.panelScrollable, `${testId} panel overflow`).toBe(false);
+  expect(geo.bodyScrollable, `${testId} body overflow`).toBe(false);
 }
 
 export async function reloadAndResume(page: Page): Promise<void> {

@@ -128,6 +128,11 @@ export default function App() {
   return (
     <>
       {content}
+      <div className="rotate-gate" role="status" aria-live="polite">
+        <Seal>道</Seal>
+        <p className="rotate-gate-title">请把手机竖过来</p>
+        <p className="rotate-gate-text">这一版是一屏一视图，竖屏才看得全；横屏不提供上下滑动。</p>
+      </div>
       {view === 'game' && world?.pendingDecision && <PendingDecisionModal world={world} />}
       {view === 'game' && world?.p2a?.activeCombat && <CombatModal />}
       {toast && (
